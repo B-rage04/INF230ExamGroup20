@@ -1,0 +1,295 @@
+# By Brage Bestvold, Oskar Nerheim and Gabriel Røer
+#
+# Topic: uncertainties and errors in physical quantities
+#
+# Out Competancy questions are:
+#
+#### Chemist
+# Which measurements have less than 10% uncertanty?
+# What is the given measurments uncertanty?
+#### Engineer
+# What is the smallest possible value an object can have, given its uncertanty?
+# What is the smallest value of uncertanty an object can have given certain circumstances?
+#### Student
+# what are the values to the properties to the objects?
+# which unit is the measure of the property given for a given object?
+
+### NB!!!! Disse fikk kommentaren 
+# The scope and personas are reasonable, but some competency questions should be more precise and clearly 
+# answerable from the ontology. For example, instead of “What are the values to the properties to the objects?”, 
+# use “What is the measured value and unit of a given physical property of an object?”
+
+### Vi fikk også disse tilbakemeldingene på innlevering C
+# Add the required SIUnit values to all SIMeasurement instances, fix the instance reference  (<Table> vs c:Table).
+# Make the knowledge graph more complete since it only shows a subset of the ABox and omits several individuals and relationships
+# (e.g., Room measurements, measurementOf links)
+
+
+### Vi må også fikse Genus differentia definisjonene våre siden de ble tatt opp som dårlige eksempler i forelesning.
+
+@base <https://home.bawue.de/~horsch/teaching/inf230/lab/data#>.
+
+# these are always needed
+#
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix xs: <http://www.w3.org/2001/XMLSchema#>.
+
+# common for annotating datasets: Dublin Core (DC)
+#
+@prefix dcterms: <http://purl.org/dc/terms/>.
+
+@prefix tp: <https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html>. 
+
+# some basic metadata
+#
+<https://home.bawue.de/~horsch/teaching/inf230/material/group5.ttl> a owl:Ontology;
+   dcterms:title "Uncertainties and errors in physical quantities, group 5"@en;
+   dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
+
+
+
+### PhysicalThing ###
+
+tp:PhysicalThing a owl:Class;
+   skos:definition "physical object that has at least one measurement"@en;
+   rdfs:comment "any measurable physical object"@en;
+   rdfs:subClassOf [
+    a owl:Restriction;
+    owl:onProperty tp:HasMeasurement;
+    owl:minCardinality "1"
+   ];
+   rdfs:subClassOf [
+    a owl:Restriction;
+    owl:onProperty tp:Name;
+    owl:minCardinality "1"
+   ].
+
+
+
+### Measurement ###
+
+tp:Measurement a owl:Class;
+   skos:definition "quality of a physical thing that has been measured, expressed by a value and a unit"@en;
+    rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty tp:MeasurementOf;
+      owl:cardinality "1"
+   ];
+   rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty tp:UncertaintyAbsolute;
+      owl:cardinality "1"
+   ];
+   rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty tp:MeasuredValue;
+      owl:cardinality "1"
+   ];
+   rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty tp:ErrorAbsolute;
+      owl:cardinality "1"
+   ].
+
+
+
+### SIMeasurement ###
+
+tp:SIMeasurement a owl:Class;
+   rdfs:subClassOf tp:Measurement;
+   skos:definition "measurement of one of the seven SI specs"@en;
+      rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty tp:SIUnit;
+      owl:cardinality "1"
+   ].
+
+
+### Length ###
+
+tp:Length a owl:Class;
+   rdfs:subClassOf tp:SIMeasurement;
+   skos:definition "base measurement of the physical thing along one dimension"@en.
+
+### Mass ###
+
+tp:Mass a owl:Class;
+   rdfs:subClassOf tp:SIMeasurement;
+   skos:definition "base measurement of the amount of matter in a physical thing"@en.
+
+### Time ###
+
+tp:Time a owl:Class;
+   rdfs:subClassOf tp:SIMeasurement;
+   skos:definition "base measurement of a duration"@en.
+
+### ElectricCurrent ###
+
+tp:ElectricCurrent a owl:Class;
+   rdfs:subClassOf tp:SIMeasurement;
+   skos:definition "base measurement of the electric charge through a physical thing"@en.
+
+### Temperature ###
+
+tp:Temperature a owl:Class;
+   rdfs:subClassOf tp:SIMeasurement;
+   skos:definition "base measurement of the thermal energy"@en.
+
+### AmountOfSubstance ###
+
+tp:AmountOfSubstance a owl:Class;
+   rdfs:subClassOf tp:SIMeasurement;
+   skos:altLabel "mol"@en;
+   skos:definition "base measurement of the number of entities"@en.
+
+### LuminousIntensity ###
+
+tp:LuminousIntensity a owl:Class;
+   rdfs:subClassOf tp:SIMeasurement;
+   skos:altLabel "light level"@en;
+   skos:definition "light emitted by a physical thing"@en.
+
+
+### Datatype properties ###
+
+tp:MeasuredValue a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:BoundValue a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:MaximumValue a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:MinimumValue a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:UncertaintyAbsolute a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:UncertaintyPercent a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:ErrorAbsolute a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:ErrorPercent a owl:DatatypeProperty;
+    rdfs:domain tp:Measurement;
+    rdfs:range xs:float.
+
+tp:SIUnit a owl:DatatypeProperty,
+        owl:FunctionalProperty;
+    rdfs:domain tp:SIMeasurement;
+    rdfs:range [
+        a rdfs:Datatype;
+        owl:oneOf (
+            "m" "kg" "s" "A" "K" "mol" "cd"
+        )
+    ].
+
+tp:Name a owl:DatatypeProperty;
+    rdfs:domain tp:PhysicalThing;
+    rdfs:range xs:string.
+### Object Properties ###
+
+tp:HasMeasurement a owl:ObjectProperty;
+   rdfs:domain tp:PhysicalThing;
+   rdfs:range tp:Measurement.
+
+tp:MeasurementOf a owl:ObjectProperty,
+        owl:FunctionalProperty;
+   owl:inverseOf tp:HasMeasurement.
+   
+
+
+
+
+### ========================= ABox ========================== ###
+
+# length is a length measurement
+# Width is a length measurement
+# hight is a length measurement
+
+# m is a mass measurement
+# k is a temperature measurement
+
+# table has length, breath, hight as measurements and mass
+# waterbottle has length, breath, hight as measurements and mass
+# room has length, breath, hight as measurements and temperature
+
+### ABox ###
+
+# backbone
+
+# Things
+<Table> a tp:PhysicalThing;
+   tp:Name "table";
+   rdfs:label "Table";
+   tp:HasMeasurement <TableWidth>, <TableDepth>, <TableHeight>, <TableMass>.
+
+<Room> a tp:PhysicalThing;
+   tp:Name "room";
+   rdfs:label "Room";
+   tp:HasMeasurement <RoomWidth>, <RoomDepth>, <RoomTemperature>.
+
+# Table measurements
+<TableWidth> a tp:Length;
+   rdfs:label "Table width";
+   tp:MeasurementOf tp:Table;
+   tp:MeasuredValue "1.600"^^xs:float;
+   tp:UncertaintyAbsolute "0.001"^^xs:float;
+   tp:ErrorAbsolute "0.002"^^xs:float.
+
+<TableDepth> a tp:Length;
+   rdfs:label "Table depth";
+   tp:MeasurementOf tp:Table;
+   tp:MeasuredValue "0.800"^^xs:float;
+   tp:UncertaintyAbsolute "0.001"^^xs:float;
+   tp:ErrorAbsolute "0.001"^^xs:float.
+
+<TableHeight> a tp:Length;
+   rdfs:label "Table height";
+   tp:MeasurementOf tp:Table;
+   tp:MeasuredValue "0.750"^^xs:float;
+   tp:UncertaintyAbsolute "0.001"^^xs:float;
+   tp:ErrorAbsolute "0.0"^^xs:float.
+
+<TableMass> a tp:Mass;
+   rdfs:label "Table mass";
+   tp:MeasurementOf tp:Table;
+   tp:MeasuredValue "25.0"^^xs:float;
+   tp:UncertaintyAbsolute "0.1"^^xs:float;
+   tp:ErrorAbsolute "0.2"^^xs:float.
+
+
+# Room measurements
+<RoomWidth> a tp:Length;
+   rdfs:label "Room width";
+   tp:MeasurementOf tp:Room;
+   tp:MeasuredValue "4.00"^^xs:float;
+   tp:UncertaintyAbsolute "0.01"^^xs:float;
+   tp:ErrorAbsolute "0.02"^^xs:float.
+
+<RoomDepth> a tp:Length;
+   rdfs:label "Room depth";
+   tp:MeasurementOf tp:Room;
+   tp:MeasuredValue "3.00"^^xs:float;
+   tp:UncertaintyAbsolute "0.01"^^xs:float;
+   tp:ErrorAbsolute "0.01"^^xs:float.
+
+<RoomTemperature> a tp:Temperature;
+   rdfs:label "Room temperature";
+   tp:MeasurementOf tp:Room;
+   tp:MeasuredValue "295.15"^^xs:float;
+   tp:UncertaintyAbsolute "0.5"^^xs:float;
+   tp:ErrorAbsolute "0.3"^^xs:float.
