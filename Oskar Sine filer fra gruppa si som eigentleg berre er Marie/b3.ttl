@@ -1,0 +1,551 @@
+@prefix : <http://example.org/rdfs-etEllerAnnet#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dol:  <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#> .
+
+# ---
+# Group no. 12: Marie Kjelbergnes, Sara Haddad, Anne Aamodt, Oskar Nerheim
+# ---
+
+# ---
+# Header
+# ---
+<http://example.org/rdfs-etEllerAnnet#> a owl:Ontology ;
+    rdfs:label "Reproducibility of Simulation Results Ontology" ;
+    rdfs:comment "Domain ontology according to B.2" .
+
+# ---
+# Class definitions
+# ---
+
+# ---
+# Activity tree
+# ---
+:Activity a owl:Class ;
+    rdfs:label "activities class" ;
+    rdfs:subClassOf dol:accomplishment .
+
+:DataProcessing a owl:Class ;
+    rdfs:label "Dataprocessing class" ;
+    rdfs:subClassOf :Activity .
+
+:PreProcessing a owl:Class ;
+    rdfs:label "preprocessing ig" ;
+    rdfs:subClassOf :DataProcessing .
+
+:PostProcessing a owl:Class ;
+    rdfs:label "postprocessing ig" ;
+    rdfs:subClassOf :DataProcessing .
+
+:SimulationRun a owl:Class ;
+    rdfs:label "simulation run" ;
+    rdfs:subClassOf :Activity .
+
+:OriginalRun a owl:Class ;
+    rdfs:label "original run" ;
+    rdfs:subClassOf :SimulationRun .
+
+:ReproductionRun a owl:Class ;
+    rdfs:label "reproduction run" ;
+    rdfs:subClassOf :SimulationRun .
+
+# something cannot be both original run and reproduction run 
+:OriginalRun owl:disjointWith :ReproductionRun .
+
+:ReproductionAssesment a owl:Class ;
+    rdfs:label "reproduction assesment" ;
+    rdfs:subClassOf :Activity .
+
+# ---
+# Agent tree
+# ---
+:Agent a owl:Class ;
+    rdfs:label "agent class" ;
+    rdfs:subClassOf dol:agentive-physical-object .
+
+:Persons a owl:Class ;
+    rdfs:label "person(s)" ;
+    rdfs:subClassOf :Agent .
+
+:User a owl:Class ;
+    rdfs:label "user" ;
+    rdfs:subClassOf :Persons .
+
+:QualityReviewer a owl:Class ;
+    rdfs:label "quality reviewer" ;
+    rdfs:subClassOf :Persons .
+
+:Developer a owl:Class ;
+    rdfs:label "developer" ;
+    rdfs:subClassOf :Persons .
+
+# ---
+# Hardware tree
+# ---
+:Hardware a owl:Class ;
+    rdfs:label "hardware class" ;
+    rdfs:subClassOf dol:non-agentive-physical-object .
+
+:ComputeNode a owl:Class ;
+    rdfs:label "Compute node" ;
+    rdfs:subClassOf :Hardware .
+
+:CPUNode a owl:Class ;
+    rdfs:label "cpu node" ;
+    rdfs:subClassOf :ComputeNode .
+
+:GPUNode a owl:Class ;
+    rdfs:label "gpu node" ;
+    rdfs:subClassOf :ComputeNode .
+
+:CPUNode owl:disjointWith :GPUNode .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( :Activity :Agent :Hardware :InformationObject
+                 :Software :Result :SimulationModel ) .
+
+# Software tree
+:SoftwarePackage owl:disjointWith :ContainerImage .
+
+# Result tree
+:NumericalResult owl:disjointWith :ObjectResult .
+:ScalarResult    owl:disjointWith :Vector .
+
+# ---
+# InformationObject tree
+# ---
+:InformationObject a owl:Class ;
+    rdfs:label "information object class" ;
+    rdfs:subClassOf dol:non-agentive-social-object .
+
+:Dataset a owl:Class ;
+    rdfs:label "dataset" ;
+    rdfs:subClassOf :InformationObject .
+
+:ExternalDataset a owl:Class ;
+    rdfs:label "external dataset" ;
+    rdfs:subClassOf :Dataset .
+
+:Setting a owl:Class ;
+    rdfs:label "setting" ;
+    rdfs:subClassOf :InformationObject .
+
+:ModelParameter a owl:Class ;
+    rdfs:label "model parameter" ;
+    rdfs:subClassOf :Setting .
+
+:RandomSeed a owl:Class ;
+    rdfs:label "random seed parameter" ;
+    rdfs:subClassOf :Setting .
+
+:TimeStep a owl:Class ;
+    rdfs:label "time step" ;
+    rdfs:subClassOf :Setting .
+
+:Solver a owl:Class ;
+    rdfs:label "solver" ;
+    rdfs:subClassOf :Setting .
+
+:CarInitialConditions a owl:Class ;
+    rdfs:label "car initial conditions" ;
+    rdfs:subClassOf :Setting .
+
+# ---
+# Software tree
+# ---
+:Software a owl:Class ;
+    rdfs:label "software class" ;
+    rdfs:subClassOf dol:non-agentive-social-object .
+
+:SoftwarePackage a owl:Class ;
+    rdfs:label "SoftwarePackage" ;
+    rdfs:subClassOf :Software .
+
+:SoftwarePackageDependency a owl:Class ;
+    rdfs:label "SoftwarePackage depedency" ;
+    rdfs:subClassOf :SoftwarePackage .
+
+:ContainerImage a owl:Class ;
+    rdfs:label "SoftwarePackage" ;
+    rdfs:subClassOf :Software .
+
+:ContainerDependency a owl:Class ;
+    rdfs:label "Container depedency" ;
+    rdfs:subClassOf :ContainerImage .
+
+# ---
+# Result tree
+# ---
+:Result a owl:Class ;
+    rdfs:label "result class" ;
+    rdfs:subClassOf dol:non-agentive-social-object .
+
+:NumericalResult a owl:Class ;
+    rdfs:label "Numerical result" ;
+    rdfs:subClassOf :Result .
+
+:ScalarResult a owl:Class ;
+    rdfs:label "scalar result" ;
+    rdfs:subClassOf :NumericalResult .
+
+:Vector a owl:Class ;
+    rdfs:label "vector result" ;
+    rdfs:subClassOf :NumericalResult .
+
+:ObjectResult a owl:Class ;
+    rdfs:label "Object result" ;
+    rdfs:subClassOf :Result .
+
+:TimeSeriesResult a owl:Class ;
+    rdfs:label "TimeSeries result" ;
+    rdfs:subClassOf :ObjectResult .
+
+# ---
+# Simulation model tree?
+# ---
+:SimulationModel a owl:Class ;
+    rdfs:label "Simulation model class" ;
+    rdfs:subClassOf dol:non-agentive-social-object .
+
+# ---
+# Properties
+# ---
+
+# ---
+# For Agent
+# ---
+:dateConducted a owl:DatatypeProperty ;
+    rdfs:label "date conducted" ;
+    rdfs:domain :Activity ;
+    rdfs:range xsd:dateTime .
+
+:responsibleAgent a owl:ObjectProperty ;
+    rdfs:label "responsible agent" ;
+    rdfs:domain :Activity ;
+    rdfs:range :Agent .
+
+# For RandomSeed
+:randomSeedValue a owl:DatatypeProperty ;
+    rdfs:label "random seed value" ;
+    rdfs:domain :RandomSeed ;
+    rdfs:range rdfs:Literal .
+
+# For TimeStep
+:timeStepValue a owl:DatatypeProperty ;
+    rdfs:label "time step value" ;
+    rdfs:domain :TimeStep ;
+    rdfs:range xsd:decimal .
+
+# for model parameter
+:modelParameterValue a owl:DatatypeProperty ;
+    rdfs:label "model parameter value" ;
+    rdfs:domain :ModelParameter ;
+    rdfs:range rdfs:Literal .
+
+# for solver
+:solverMethod a owl:DatatypeProperty ;
+    rdfs:label "model solver method" ;
+    rdfs:domain :Solver ;
+    rdfs:range xsd:string .
+
+# for CarInitialConditions
+:carModel a owl:DatatypeProperty ;
+    rdfs:label "car model property" ;
+    rdfs:domain :CarInitialConditions ;
+    rdfs:range xsd:string .
+
+:speed a owl:DatatypeProperty ;
+    rdfs:label "car speed" ;
+    rdfs:domain :CarInitialConditions ;
+    rdfs:range xsd:float .
+
+:material a owl:DatatypeProperty ;
+    rdfs:label "car material property" ;
+    rdfs:domain :CarInitialConditions ;
+    rdfs:range xsd:string .
+
+# For ExternalDataset
+:externalDatasetURI a owl:DatatypeProperty ;
+    rdfs:label "external dataset uri" ;
+    rdfs:domain :ExternalDataset ;
+    rdfs:range xsd:anyURI .
+
+# for SimulationRun
+:settingsUsed a owl:ObjectProperty ;
+    rdfs:label "settings in simulation run" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range :Setting .
+
+:datasetUsed a owl:ObjectProperty ;
+    rdfs:label "dataset used in simulation run" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range :Dataset .
+
+:outputResult a owl:ObjectProperty ;
+    rdfs:label "output result in a simulation run" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range :Result .
+
+:modelUsed a owl:ObjectProperty ;
+    rdfs:label "model used in simulation run" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range :SimulationModel .
+
+:computeNodeUsed a owl:ObjectProperty ;
+    rdfs:label "computenode used in simulation run" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range :ComputeNode .
+
+:solverUsed a owl:ObjectProperty ;
+    rdfs:label "solver used in simulation run" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range :Solver .
+
+:initialConditionsUsed a owl:ObjectProperty ;
+    rdfs:label "initialconditions used in simulation run" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range :CarInitialConditions .
+
+# for originalRun
+:runURI a owl:DatatypeProperty ;
+    rdfs:label "run uri identifier" ;
+    rdfs:domain :SimulationRun ;
+    rdfs:range xsd:anyURI .
+
+# for reproductionRun
+:runWhichIsBeingReporduced a owl:DatatypeProperty ;
+    rdfs:label "original run uri identifier which is being reproduced" ;
+    rdfs:domain :ReproductionRun ;
+    rdfs:range xsd:anyURI .
+
+
+# for SimulationModel
+:modelURI a owl:DatatypeProperty ;
+    rdfs:label "model uri" ;
+    rdfs:domain :SimulationModel ;
+    rdfs:range xsd:anyURI .
+
+:modelAbstract a owl:DatatypeProperty ;
+    rdfs:label "model abstract" ;
+    rdfs:domain :SimulationModel ;
+    rdfs:range xsd:string .
+    
+# for numerical result
+:numericalUnit a owl:DatatypeProperty ;
+    rdfs:label "numerical unit" ;
+    rdfs:domain :NumericalResult ;
+    rdfs:range xsd:string .
+
+# for scalar result
+:scalarValue a owl:DatatypeProperty ;
+    rdfs:label "scalar value" ;
+    rdfs:domain :ScalarResult ;
+    rdfs:range xsd:float .
+
+# for reproduction assesment
+:successfullyReproduced a owl:DatatypeProperty ;
+    rdfs:label "successfully reproduced" ;
+    rdfs:domain :ReproductionAssesment ;
+    rdfs:range xsd:boolean .
+
+:originalRun a owl:ObjectProperty ;
+    rdfs:label "original run in reproduction assesment" ;
+    rdfs:domain :ReproductionAssesment ;
+    rdfs:range :OriginalRun .
+
+:reproductionRun a owl:ObjectProperty ;
+    rdfs:label "reproduction run in reproduction assesment" ;
+    rdfs:domain :ReproductionAssesment ;
+    rdfs:range :ReproductionRun .
+
+# for softwarePackage
+:softwarePackageURI a owl:DatatypeProperty ;
+    rdfs:label "software package uri" ;
+    rdfs:domain :SoftwarePackage ;
+    rdfs:range xsd:anyURI .
+
+# for software
+:softwareVersion a owl:DatatypeProperty ;
+    rdfs:label "software version" ;
+    rdfs:domain :Software ;
+    rdfs:range xsd:string .
+
+# for containerimage
+:containerImageURI a owl:DatatypeProperty ;
+    rdfs:label "container image uri" ;
+    rdfs:domain :ContainerImage ;
+    rdfs:range xsd:anyURI .
+
+# for compute node
+:operatingSystem a owl:DatatypeProperty ;
+    rdfs:label "operating system" ;
+    rdfs:domain :ComputeNode ;
+    rdfs:range xsd:string .
+
+:containerImage a owl:ObjectProperty ;
+    rdfs:label "containerImage" ;
+    rdfs:domain :ComputeNode ;
+    rdfs:range :ContainerImage .
+
+:softwarePackage a owl:ObjectProperty ;
+    rdfs:label "software package" ;
+    rdfs:domain :ComputeNode ;
+    rdfs:range :SoftwarePackage .
+
+# ---
+# ABox for testing
+# ---
+
+# ---
+# People
+# ---
+:Kiara a :Developer ;
+    rdfs:label "Kiara" .
+
+:Jerry a :QualityReviewer ;
+    rdfs:label "Jerry" .
+
+:Tom a :User ;
+    rdfs:label "Tom" .
+
+# ---
+# Kiara runs an original run on linux
+# ---
+
+:numpy a :SoftwarePackage;
+    rdfs:label "numpy" ;
+    :softwareVersion "v1.2.5" ;
+    :softwarePackageURI "http://example.org/numpy"^^xsd:anyURI .
+
+:KiaraContainer a :ContainerImage;
+    rdfs:label "Kiara container image" ;
+    :softwareVersion "v1.2.3" ;
+    :containerImageURI "http://example.org/kiara_docker_image"^^xsd:anyURI .
+
+:KiaraComputeNode a :ComputeNode ;
+    rdfs:label "Kiara compute node" ;
+    :operatingSystem "Linux Fedora 42" ;
+    :softwarePackage :numpy ;
+    :containerImage :KiaraContainer .
+
+# She uses these settings
+:KiaraRandomSeed a :RandomSeed ;
+    rdfs:label "Kiara random seed" ;
+    :randomSeedValue "this could be anything and nothing" .
+
+:KiaraTimeStep a :TimeStep ;
+    rdfs:label "Kiara time step" ;
+    :timeStepValue "0.01"^^xsd:decimal .
+
+:KiaraModelParameter a :ModelParameter ;
+    rdfs:label "Kiara model parameter" ;
+    :modelParameterValue "startposx (m)", "2.0"^^xsd:float .
+
+:KiaraSolver a :Solver ;
+    rdfs:label "Kiara solver" ;
+    :solverMethod "IDK 4" .
+
+:KiaraInitialConditions a :CarInitialConditions ;
+    rdfs:label "Kiara car initial conditions" ;
+    :carModel "VW Passat 2004 Stock" ;
+    :speed "200"^^xsd:float ;
+    :material "steel" .
+
+# she uses this model
+:KiaraModel a :SimulationModel;
+    rdfs:label "Kiara's simulation model" ;
+    :modelURI "http://example.org/Kiaras_model"^^xsd:anyURI ;
+    :modelAbstract "Simulating forces on a car in a crash" .
+
+# she uses this dataset
+:KiaraDataset a :ExternalDataset ;
+    rdfs:label "Kiara's external dataset" ;
+    :externalDatasetURI "http://example.org/external_dataset"^^xsd:anyURI .
+
+:KiarasRun a :OriginalRun ;
+    rdfs:label "Kiara's run" ;
+    :dateConducted "2024-01-15T10:30:00"^^xsd:dateTime ;
+    :responsibleAgent :Kiara ;
+    :datasetUsed :KiaraDataset ;
+    :settingsUsed :KiaraTimeStep, :KiaraRandomSeed, :KiaraModelParameter ;
+    :modelUsed :KiaraModel ;
+    :computeNodeUsed :KiaraComputeNode ;
+    :solverUsed :KiaraSolver ;
+    :initialConditionsUsed :KiaraInitialConditions ;
+    :runURI "http://example.org/kiara_run"^^xsd:anyURI .
+
+# she gets some result
+:KiarasResult a :ScalarResult ;
+    rdfs:label "Kiara's result" ;
+    :numericalUnit "Newton" ;
+    :scalarValue "199"^^xsd:float .
+
+:KiarasRun :outputResult :KiarasResult .
+
+# ---
+# Tom runs a reproduction run and tries to use Kiara's settings, but on his own compute node
+# ---
+:TomContainer a :ContainerImage ;
+    rdfs:label "Tom's container image" ;
+    :softwareVersion "v2.3.0" ;
+    :containerImageURI "http://example.org/tom_docker_image"^^xsd:anyURI .
+
+:TomComputeNode a :ComputeNode ;
+    rdfs:label "Tom's compute node" ;
+    :operatingSystem "Windows 11" ;
+    :softwarePackage :numpy ;
+    :containerImage :TomContainer .
+
+:TomsRun a :ReproductionRun ;
+    rdfs:label "Tom's run" ;
+    :dateConducted "2024-02-15T10:30:00"^^xsd:dateTime ;
+    :responsibleAgent :Tom ;
+    :datasetUsed :KiaraDataset ;
+    :settingsUsed :KiaraTimeStep, :KiaraRandomSeed, :KiaraModelParameter ;
+    :modelUsed :KiaraModel ;
+    :computeNodeUsed :TomComputeNode ;
+    :solverUsed :KiaraSolver ;
+    :initialConditionsUsed :KiaraInitialConditions ;
+    :runURI "http://example.org/tom_run"^^xsd:anyURI ;
+    :runWhichIsBeingReporduced "http://example.org/kiara_run"^^xsd:anyURI .
+
+
+# Jerry gets a different result
+:TomsResult a :ScalarResult ;
+    rdfs:label "Tom's result" ;
+    :numericalUnit "Newton" ;
+    :scalarValue "180000"^^xsd:float .
+
+:TomsRun :outputResult :TomsResult .
+
+# ---
+# Jerry looks at this, and decides to create a reproduction assesment
+# ---
+:JerryReproductionAssesment a :ReproductionAssesment ;
+    rdfs:label "Jerry's reproduction assesment" ;
+    :originalRun :KiarasRun ;
+    :reproductionRun :TomsRun ;
+    :successfullyReproduced "false"^^xsd:boolean ;
+    :responsibleAgent :Jerry ;
+    :dateConducted "2024-03-15T10:30:00"^^xsd:dateTime .
+    
+
+# ---
+# skos definition things
+# ---
+:OriginalRun skos:definition "A SimulationRun that is the first execution to produce a set of results, which later runs may attempt to reproduce." .
+
+:ReproductionRun skos:definition "A SimulationRun that re-executes the recorded configuration of an original run in order to re-obtain its results." .
+
+:PreProcessing skos:definition "A DataProcessing activity that prepares data before it is used as input to a simulation run." .
+
+:PostProcessing skos:definition "A DataProcessing activity that transforms the output of a simulation run, e.g. into figure or table data." .
+
+:ComputeNode skos:definition "A Hardware device on which simulation runs are executed." .
+
+:CPUNode skos:definition "A ComputeNode that executes computations on central processing units." .
+
+:GPUNode skos:definition "A ComputeNode that executes computations on graphics processing units." .
