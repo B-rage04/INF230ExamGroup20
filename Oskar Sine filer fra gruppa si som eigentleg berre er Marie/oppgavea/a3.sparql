@@ -1,0 +1,11 @@
+PREFIX : <http://example.org/rdfs-etEllerAnnet#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?time ?coaches
+WHERE {
+    ?togtur a :Togtur ;
+            :endeStasjon :Stabekk ;
+            :slutttidspunkt ?time ;
+            :kjoresAv ?tog .
+    ?tog :antallVogner ?coaches .
+}

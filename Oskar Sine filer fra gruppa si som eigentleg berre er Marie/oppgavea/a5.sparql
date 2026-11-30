@@ -1,0 +1,16 @@
+PREFIX : <http://example.org/rdfs-etEllerAnnet#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?valgtStasjon ?togtur ?startstasjon ?ankomst ?avgang ?endestasjon
+WHERE {
+    VALUES ?valgtStasjon { :Aas }
+
+    ?togtur :harStopp ?stopp ;
+            :startStasjon ?startstasjon ;
+            :endeStasjon ?endestasjon .
+    ?stopp  :vedStasjon ?valgtStasjon .
+
+    OPTIONAL { ?stopp :ankomstPaStopp ?ankomst }
+    OPTIONAL { ?stopp :avgangFraStopp ?avgang }
+}
+ORDER BY ?ankomst

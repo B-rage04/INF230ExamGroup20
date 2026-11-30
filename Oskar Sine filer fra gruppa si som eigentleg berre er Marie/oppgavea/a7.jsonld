@@ -1,0 +1,43 @@
+{
+    "@context": {
+        "@vocab": "http://example.org/ns#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "type": "@type",
+        "label": { "@id": "rdfs:label" },
+        "startStasjon": { "@type": "@id" },
+        "endeStasjon": { "@type": "@id" },
+        "kjoresAv": { "@type": "@id" },
+        "starttidspunkt": { "@type": "xsd:dateTime" },
+        "slutttidspunkt": { "@type": "xsd:dateTime" },
+        "antallVogner": { "@type": "xsd:integer" }
+    },
+    "@graph": [
+        {
+            "@id": ":Moss",
+            "type": ":Togstasjon",
+            "label": "Moss togstasjon"
+        },
+        {
+            "@id": ":Stabekk",
+            "type": ":Togstasjon",
+            "label": "Stabekk togstasjon"
+        },
+        {
+            "@id": ":TogturMossStabekk202609160954",
+            "type": ":Togtur",
+            "label": "Togtur Moss Stabekk 16.9.2026 09:54",
+            "startStasjon": ":Moss",
+            "endeStasjon": ":Stabekk",
+            "starttidspunkt": "2026-09-16T09:54:00",
+            "slutttidspunkt": "2026-09-16T10:49:00",
+            "kjoresAv": ":Tog1"
+        },
+        {
+            "@id": ":Tog1",
+            "@type": ":Tog",
+            "label": "Tog 1",
+            "antallVogner": 8
+        }
+    ]
+}

@@ -1,0 +1,2 @@
+assessment_id,responsible_user_id,original_run_uri_id,reproduction_run_uri_id,successfully_reproduced,date_conducted
+1,1,http://example.org/kiara_run,http://example.org/tom_run,false,2024-03-15 10:30:00

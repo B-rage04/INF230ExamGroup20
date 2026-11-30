@@ -1,0 +1,210 @@
+{
+  "_comment": "INF230 worksheet E - Group 12: Marie Kjelbergnes, Sara Haddad, Anne Aamodt, Oskar Nerheim",
+  "@context": {
+    "data": "http://example.org/sim-data#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "sim": "http://example.org/rdfs-etEllerAnnet#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "data:Jerry",
+      "@type": [
+        "sim:QualityReviewer",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Jerry",
+      "sim:hasName": "Jerry Lund"
+    },
+    {
+      "@id": "data:Kiara",
+      "@type": [
+        "sim:Developer",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Kiara",
+      "sim:hasName": "Kiara Hansen"
+    },
+    {
+      "@id": "data:Tom",
+      "@type": [
+        "sim:User",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Tom",
+      "sim:hasName": "Tom Berg"
+    },
+    {
+      "@id": "data:KiaraComputeNode",
+      "@type": [
+        "sim:ComputeNode",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Kiara's compute node",
+      "sim:hostname": "kiara-laptop",
+      "sim:operatingSystem": "Linux Fedora 42"
+    },
+    {
+      "@id": "data:TomComputeNode",
+      "@type": [
+        "sim:ComputeNode",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Tom's compute node",
+      "sim:hostname": "tom-laptop",
+      "sim:operatingSystem": "Windows 11"
+    },
+    {
+      "@id": "data:KiaraModel",
+      "@type": [
+        "sim:SimulationModel",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Kiara's simulation model",
+      "sim:developedBy": {
+        "@id": "data:Kiara"
+      },
+      "sim:hasName": "Car crash model",
+      "sim:modelAbstract": "Simulating forces on a car in a crash",
+      "sim:modelURI": {
+        "@type": "xsd:anyURI",
+        "@value": "http://example.org/Kiaras_model"
+      }
+    },
+    {
+      "@id": "data:KiaraDataset",
+      "@type": [
+        "sim:ExternalDataset",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Kiara's external dataset",
+      "sim:externalDatasetURI": {
+        "@type": "xsd:anyURI",
+        "@value": "http://example.org/external_dataset"
+      },
+      "sim:hasIdentifier": "DS-0001"
+    },
+    {
+      "@id": "data:KiarasResult",
+      "@type": [
+        "sim:ScalarResult",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Kiara's result",
+      "sim:createdAt": {
+        "@type": "xsd:dateTime",
+        "@value": "2024-01-15T12:00:00"
+      },
+      "sim:numericalUnit": "Newton",
+      "sim:scalarValue": {
+        "@type": "xsd:float",
+        "@value": "199.0"
+      }
+    },
+    {
+      "@id": "data:TomsResult",
+      "@type": [
+        "sim:ScalarResult",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Tom's result",
+      "sim:createdAt": {
+        "@type": "xsd:dateTime",
+        "@value": "2024-02-15T12:00:00"
+      },
+      "sim:numericalUnit": "Newton",
+      "sim:scalarValue": {
+        "@type": "xsd:float",
+        "@value": "180000.0"
+      }
+    },
+    {
+      "@id": "data:KiarasRun",
+      "@type": [
+        "sim:OriginalRun",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Kiara's run",
+      "sim:computeNodeUsed": {
+        "@id": "data:KiaraComputeNode"
+      },
+      "sim:datasetUsed": {
+        "@id": "data:KiaraDataset"
+      },
+      "sim:dateConducted": {
+        "@type": "xsd:dateTime",
+        "@value": "2024-01-15T10:30:00"
+      },
+      "sim:modelUsed": {
+        "@id": "data:KiaraModel"
+      },
+      "sim:outputResult": {
+        "@id": "data:KiarasResult"
+      },
+      "sim:responsibleAgent": {
+        "@id": "data:Kiara"
+      },
+      "sim:runURI": {
+        "@type": "xsd:anyURI",
+        "@value": "http://example.org/kiara_run"
+      }
+    },
+    {
+      "@id": "data:TomsRun",
+      "@type": [
+        "sim:ReproductionRun",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Tom's run",
+      "sim:computeNodeUsed": {
+        "@id": "data:TomComputeNode"
+      },
+      "sim:datasetUsed": {
+        "@id": "data:KiaraDataset"
+      },
+      "sim:dateConducted": {
+        "@type": "xsd:dateTime",
+        "@value": "2024-02-15T10:30:00"
+      },
+      "sim:modelUsed": {
+        "@id": "data:KiaraModel"
+      },
+      "sim:outputResult": {
+        "@id": "data:TomsResult"
+      },
+      "sim:reproduces": {
+        "@id": "data:KiarasRun"
+      },
+      "sim:responsibleAgent": {
+        "@id": "data:Tom"
+      },
+      "sim:runURI": {
+        "@type": "xsd:anyURI",
+        "@value": "http://example.org/tom_run"
+      }
+    },
+    {
+      "@id": "data:JerryReproductionAssesment",
+      "@type": [
+        "sim:ReproductionAssesment",
+        "owl:NamedIndividual"
+      ],
+      "rdfs:label": "Jerry's reproduction assesment",
+      "sim:dateConducted": {
+        "@type": "xsd:dateTime",
+        "@value": "2024-03-15T10:30:00"
+      },
+      "sim:originalRun": {
+        "@id": "data:KiarasRun"
+      },
+      "sim:reproductionRun": {
+        "@id": "data:TomsRun"
+      },
+      "sim:responsibleAgent": {
+        "@id": "data:Jerry"
+      },
+      "sim:successfullyReproduced": false
+    }
+  ]
+}

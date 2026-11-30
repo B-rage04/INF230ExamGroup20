@@ -1,0 +1,3 @@
+run_uri_id,responsible_user_id,model_uri,dataset_uri, numeric_result_id,compute_node_id,reproduces_uri_id,run_type,date_performed
+http://example.org/kiara_run,2,http://example.org/Kiaras_model,http://example.org/external_dataset,1,1,null,original,2024-01-15 10:30:00
+http://example.org/tom_run,3,http://example.org/Kiaras_model,http://example.org/external_dataset,2,2,http://example.org/kiara_run,reproduction,2024-02-15 10:30:00

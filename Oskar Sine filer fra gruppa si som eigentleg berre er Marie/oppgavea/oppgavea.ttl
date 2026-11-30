@@ -1,0 +1,247 @@
+@prefix : <http://example.org/rdfs-etEllerAnnet#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ---
+# Group info
+# ---
+# Group 12
+# Marie Kjelbergnes, Anne Aamodt, Oskar Nerheim, Sara Haddad
+
+# ---
+# A.1
+# ---
+
+# Vi lager klassene iht. oppgaveteksten
+# Forholdstypen "gjør bruk av" har domenet "tjeneste" og kodomenet "driftsutstyr"
+:Tjeneste a owl:Class ;
+    rdfs:label "Tjeneste" .
+
+# driftutstyr
+:Driftsutstyr a owl:Class ;
+    rdfs:label "Driftsutstyr" .
+
+# gjør bruk av har domene tjeneste og kodomene driftsutstyr
+:gjorBrukAv a owl:ObjectProperty ;
+    rdfs:label "gjørBrukAv" ;
+    rdfs:domain :Tjeneste ;
+    rdfs:range :Driftsutstyr .
+
+# siden den kjøres av noe, er det naturlig å gjøre dette til en ObjectProperty
+:kjoresAv a owl:ObjectProperty ;
+    rdfs:label "kjøresAv" ;
+    rdfs:subPropertyOf :gjorBrukAv ;
+    rdfs:domain :Tjeneste ;
+    rdfs:range :Driftsutstyr .
+
+# Togturer er en type tjeneste
+# Vi bruker dermed subClassOf
+:Togtur a owl:Class ;
+    rdfs:label "Togtur" ;
+    rdfs:subClassOf :Tjeneste .
+
+# Start- og endestasjonen (til en togtur) må være togstasjoner.
+:Togstasjon a owl:Class ;
+    rdfs:label "Togstasjon" .
+
+# tog er en type driftsutstyr.
+:Tog a owl:Class ;
+    rdfs:label "Tog" ;
+    rdfs:subClassOf :Driftsutstyr .
+
+# for å ha en skikkelig togtur behøver man naturligvis start og endestasjoner. 
+# for dette bruker man ObjectProperty
+:startStasjon a owl:ObjectProperty ;
+    rdfs:label "starter i" ;
+    rdfs:domain :Togtur ;
+    rdfs:range :Togstasjon .
+
+# vi gjør det samme med endestasjon
+:endeStasjon a owl:ObjectProperty ;
+    rdfs:label "slutter i" ;
+    rdfs:domain :Togtur ;
+    rdfs:range :Togstasjon .
+
+# ---
+# A.2 Vi lager ABoksen som beskrevet iht. oppgaven
+# ---
+
+# Det går en togtur fra Moss til Stabekk, som starter 16.9.2026 kl. 9.54 (xs:dateTime) og når endestasjonen kl. 10.49. Toget som kjører den tjenesten har åtte vogner. Bruk IRI-er for alle individ, dvs. ikke bruk blanke noder.
+
+# lager stasjonene med globale IRIer
+:Moss a :Togstasjon ;
+    rdfs:label "Moss togstasjon" .
+
+:Stabekk a :Togstasjon ;
+    rdfs:label "Stabekk togstasjon" .
+
+# vi lager properties som trengs for togturen.
+:starttidspunkt a owl:DatatypeProperty ;
+    rdfs:label "startstidspunkt" ;
+    rdfs:domain :Togtur ;
+    rdfs:range xsd:dateTime .
+
+:slutttidspunkt a owl:DatatypeProperty ;
+    rdfs:label "slutttidspunkt" ;
+    rdfs:domain :Togtur ;
+    rdfs:range xsd:dateTime .
+
+# lager toget som skal kjøre turen og egenskapene deres
+:antallVogner a owl:DatatypeProperty ;
+    rdfs:label "Antall vogner" ;
+    rdfs:domain :Tog ;
+    rdfs:range xsd:integer .
+
+# lager toget
+:Tog1 a :Tog ;
+    rdfs:label "Tog 1" ;
+    :antallVogner "8"^^xsd:integer .
+
+# lager en togtur med infoen i teksten ovenfor
+:TogturMossStabekk202609160954 a :Togtur ;
+    rdfs:label "Togtur Moss Stabekk 16.9.2026 09:54" ;
+    :startStasjon :Moss ;
+    :endeStasjon :Stabekk ;
+    :starttidspunkt "2026-09-16T09:54:00"^^xsd:dateTime ;
+    :slutttidspunkt "2026-09-16T10:49:00"^^xsd:dateTime ;
+    :kjoresAv :Tog1 .
+
+# ---
+# A.3 Finner man i a3.sparql. Filen er standard SPARQL. Resultatene kan finnes i notebook.ipynb
+#       Vi bruker ordet coaches i tabellen istedenfor vogner, da oppgaveteksten ber om dette.
+# ---
+
+# ---
+# A.4 Vi jobber videre med ttl filen
+# ---
+
+# togturer kjøres av minst et tog
+# må nesten bruke owl:someValuesFrom her
+:Togtur rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:someValuesFrom :Tog ;
+    owl:onProperty :kjoresAv 
+] .
+
+# hver togtur SKAL ha et start og endepunkt
+# må bruke en restriction for å opprettholde dette
+:Togtur rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :startStasjon ;
+    owl:someValuesFrom :Togstasjon
+], [
+    a owl:Restriction ;
+    owl:onProperty :endeStasjon ;
+    owl:someValuesFrom :Togstasjon
+] .
+
+# dersom noe driftsutstyr kjører en togtur, så er det [implisitt] et tog
+# siden oppgaveteksten foreslår owl:inverseOf, så bruker vi det
+:kjorer a owl:ObjectProperty ;
+    owl:inverseOf :kjoresAv ;
+    rdfs:domain :Tog ;
+    rdfs:range :Togtur .
+
+# La til dette pga. en klage. Usikker på om dette er nødvendig, men det går lell
+[ a owl:Class ;
+  owl:intersectionOf ( :Driftsutstyr
+    [ a owl:Restriction ;
+      owl:onProperty :kjorer ;
+      owl:someValuesFrom :Togtur ]
+  )
+] rdfs:subClassOf :Tog .
+
+# ---
+# A.5 Jeg tolker denne oppgaven som at man må inkludere andre stasjoner enn bare start- og endestasjoner.
+# ---
+:Stopp a owl:Class;
+    rdfs:label "Et stopp langs en rute (som ikke er start- eller endestasjon)" .
+
+:vedStasjon a owl:ObjectProperty ;
+    rdfs:domain :Stopp ;
+    rdfs:range :Togstasjon .
+
+:ankomstPaStopp a owl:DatatypeProperty ;
+    rdfs:domain :Stopp ;
+    rdfs:range xsd:dateTime .
+
+:avgangFraStopp a owl:DatatypeProperty ;
+    rdfs:domain :Stopp ;
+    rdfs:range xsd:dateTime .
+
+:rekkefolge a owl:DatatypeProperty ;
+    rdfs:domain :Stopp ;
+    rdfs:range xsd:integer .
+    
+:ankomst a owl:DatatypeProperty;
+    rdfs:label "ankomst tidspunkt" ;
+    rdfs:domain :Stopp ;
+    rdfs:range xsd:dateTime .
+
+:avgang a owl:DatatypeProperty;
+    rdfs:label "avgang tidspunkt" ;
+    rdfs:domain :Stopp ;
+    rdfs:range xsd:dateTime .
+
+:harStopp a owl:ObjectProperty ;
+    rdfs:label "har stopp" ;
+    rdfs:domain :Togtur ;
+    rdfs:range :Stopp .
+
+# liten ABoks for å fylle ut informasjon til senere bruk
+
+:Sandvika a :Togstasjon ;
+    rdfs:label "Sandvika togstasjon" .
+
+:Aas a :Togstasjon ;
+    rdfs:label "Ås togstasjon" .
+
+:TogturMossStabekk202609160954
+    :harStopp :StoppMoss , :StoppAas, :StoppSandvika , :StoppStabekk .
+
+:StoppMoss a :Stopp ;
+    :vedStasjon :Moss ;
+    :avgangFraStopp "2026-09-16T09:54:00"^^xsd:dateTime ;
+    :rekkefolge 1 .
+
+:StoppAas a :Stopp ;
+    :vedStasjon :Aas ;
+    :ankomstPaStopp "2026-09-16T10:00:00"^^xsd:dateTime ;
+    :avgangFraStopp "2026-09-16T10:02:00"^^xsd:dateTime ;
+    :rekkefolge 2 .
+    
+
+:StoppSandvika a :Stopp ;
+    :vedStasjon :Sandvika ;
+    :ankomstPaStopp "2026-09-16T10:22:00"^^xsd:dateTime ;
+    :avgangFraStopp "2026-09-16T10:24:00"^^xsd:dateTime ;
+    :rekkefolge 3 .
+
+:StoppStabekk a :Stopp ;
+    :vedStasjon :Stabekk ;
+    :ankomstPaStopp "2026-09-16T10:49:00"^^xsd:dateTime ;
+    :rekkefolge 4 .
+
+# resten av A.5 finner man i a5.sparql. Resultatet kan igjen sees i notebook.ipynb
+
+# ---
+# A.6 aristotelisk genus-differentia for på tre begrep fra ontologien deres ved hjelp av skos:definition
+# ---
+
+:Sted a owl:Class ;
+    rdfs:label "sted" .
+
+:Togstasjon rdfs:subClassOf :Sted .
+
+:Togstasjon skos:definition "En togstasjon er et sted (genus) som fungerer som et stopp (evt. et start- eller endestopp) (differentia)" .
+
+:Tog skos:definition "Et tog er et framkomstmiddel eller dirftsutstyr (genus) som ofte går på skinner og kan kjøre mellom togstasjoner (differentia)" .
+
+:Togtur skos:definition "En togtur er en type tjeneste (genus) som blir kjørt av et tog mellom en bestemt start- og endestasjon (differentia)" .
+
+# ---
+# A.7 finner man i a7.jsonld og den inkluderer kun det som er beskrevet i A.2. Den har blitt verifisert gjennom JSON-LD Playground
+# ---

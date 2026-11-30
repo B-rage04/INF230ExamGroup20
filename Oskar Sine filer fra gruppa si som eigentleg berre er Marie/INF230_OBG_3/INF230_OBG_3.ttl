@@ -1,0 +1,742 @@
+# INF230 worksheet C - Group 12
+# Marie Kjelbergnes, Sara Haddad, Anne Aamodt, Oskar Nerheim
+
+@prefix : <http://example.org/rdfs-etEllerAnnet#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/rdfs-etEllerAnnet#> .
+
+<http://example.org/rdfs-etEllerAnnet#> rdf:type owl:Ontology ;
+                                         dcterms:creator "Marie Kjelbergnes" , "Sara Haddad" , "Anne Aamodt" , "Oskar Nerheim" ;
+                                         rdfs:comment "INF230 group 12. Domain ontology according to B.2, extended according to C.1; instance data (ABox) according to C.3 in the Individuals section" ;
+                                         rdfs:label "Reproducibility of Simulation Results Ontology" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://www.w3.org/2004/02/skos/core#definition
+<http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/rdfs-etEllerAnnet#computeNodeUsed
+:computeNodeUsed rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :SimulationRun ;
+                 rdfs:range :ComputeNode ;
+                 rdfs:label "computenode used in simulation run" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#containerImage
+:containerImage rdf:type owl:ObjectProperty ;
+                rdfs:domain :ComputeNode ;
+                rdfs:range :ContainerImage ;
+                rdfs:label "containerImage" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#datasetUsed
+:datasetUsed rdf:type owl:ObjectProperty ;
+             rdfs:domain :SimulationRun ;
+             rdfs:range :Dataset ;
+             rdfs:label "dataset used in simulation run" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#developedBy
+:developedBy rdf:type owl:ObjectProperty ;
+             rdfs:domain :SimulationModel ;
+             rdfs:range :Agent ;
+             rdfs:label "developed by" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#initialConditionsUsed
+:initialConditionsUsed rdf:type owl:ObjectProperty ;
+                       rdfs:domain :SimulationRun ;
+                       rdfs:range :CarInitialConditions ;
+                       rdfs:label "initialconditions used in simulation run" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#modelUsed
+:modelUsed rdf:type owl:ObjectProperty ;
+           rdfs:domain :SimulationRun ;
+           rdfs:range :SimulationModel ;
+           rdfs:label "model used in simulation run" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#originalRun
+:originalRun rdf:type owl:ObjectProperty ;
+             rdfs:domain :ReproductionAssesment ;
+             rdfs:range :OriginalRun ;
+             rdfs:label "original run in reproduction assesment" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#outputResult
+:outputResult rdf:type owl:ObjectProperty ,
+                       owl:InverseFunctionalProperty ;
+              rdfs:domain :SimulationRun ;
+              rdfs:range :Result ;
+              rdfs:label "output result in a simulation run" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#reproduces
+:reproduces rdf:type owl:ObjectProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :ReproductionRun ;
+            rdfs:range :OriginalRun ;
+            rdfs:label "reproduces" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#reproductionRun
+:reproductionRun rdf:type owl:ObjectProperty ;
+                 rdfs:domain :ReproductionAssesment ;
+                 rdfs:range :ReproductionRun ;
+                 rdfs:label "reproduction run in reproduction assesment" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#responsibleAgent
+:responsibleAgent rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Activity ;
+                  rdfs:range :Agent ;
+                  rdfs:label "responsible agent" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#settingsUsed
+:settingsUsed rdf:type owl:ObjectProperty ;
+              rdfs:domain :SimulationRun ;
+              rdfs:range :Setting ;
+              rdfs:label "settings in simulation run" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#softwarePackage
+:softwarePackage rdf:type owl:ObjectProperty ;
+                 rdfs:domain :ComputeNode ;
+                 rdfs:range :SoftwarePackage ;
+                 rdfs:label "software package" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#solverUsed
+:solverUsed rdf:type owl:ObjectProperty ;
+            rdfs:domain :SimulationRun ;
+            rdfs:range :Solver ;
+            rdfs:label "solver used in simulation run" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/rdfs-etEllerAnnet#carModel
+:carModel rdf:type owl:DatatypeProperty ;
+          rdfs:domain :CarInitialConditions ;
+          rdfs:range xsd:string ;
+          rdfs:label "car model property" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#containerImageURI
+:containerImageURI rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :ContainerImage ;
+                   rdfs:range xsd:anyURI ;
+                   rdfs:label "container image uri" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#createdAt
+:createdAt rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Result ;
+           rdfs:range xsd:dateTime ;
+           rdfs:label "created at" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#dateConducted
+:dateConducted rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Activity ;
+               rdfs:range xsd:dateTime ;
+               rdfs:label "date conducted" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#externalDatasetURI
+:externalDatasetURI rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :ExternalDataset ;
+                    rdfs:range xsd:anyURI ;
+                    rdfs:label "external dataset uri" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#hasIdentifier
+:hasIdentifier rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :InformationObject ;
+               rdfs:range xsd:string ;
+               rdfs:label "has identifier" ;
+               rdfs:comment "Unique identifier: functional (one identifier per object) and, through owl:hasKey on InformationObject, no two information objects may share the same identifier." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:range xsd:string ;
+         rdfs:label "has name" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#hostname
+:hostname rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Hardware ;
+          rdfs:range xsd:string ;
+          rdfs:label "hostname" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#material
+:material rdf:type owl:DatatypeProperty ;
+          rdfs:domain :CarInitialConditions ;
+          rdfs:range xsd:string ;
+          rdfs:label "car material property" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#modelAbstract
+:modelAbstract rdf:type owl:DatatypeProperty ;
+               rdfs:domain :SimulationModel ;
+               rdfs:range xsd:string ;
+               rdfs:label "model abstract" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#modelParameterValue
+:modelParameterValue rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :ModelParameter ;
+                     rdfs:range rdfs:Literal ;
+                     rdfs:label "model parameter value" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#modelURI
+:modelURI rdf:type owl:DatatypeProperty ;
+          rdfs:domain :SimulationModel ;
+          rdfs:range xsd:anyURI ;
+          rdfs:label "model uri" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#numericalUnit
+:numericalUnit rdf:type owl:DatatypeProperty ;
+               rdfs:domain :NumericalResult ;
+               rdfs:range xsd:string ;
+               rdfs:label "numerical unit" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#operatingSystem
+:operatingSystem rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :ComputeNode ;
+                 rdfs:range xsd:string ;
+                 rdfs:label "operating system" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#randomSeedValue
+:randomSeedValue rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :RandomSeed ;
+                 rdfs:range rdfs:Literal ;
+                 rdfs:label "random seed value" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#runURI
+:runURI rdf:type owl:DatatypeProperty ,
+                 owl:FunctionalProperty ;
+        rdfs:domain :SimulationRun ;
+        rdfs:range xsd:anyURI ;
+        rdfs:label "run uri identifier" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#scalarValue
+:scalarValue rdf:type owl:DatatypeProperty ;
+             rdfs:domain :ScalarResult ;
+             rdfs:range xsd:float ;
+             rdfs:label "scalar value" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#softwarePackageURI
+:softwarePackageURI rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :SoftwarePackage ;
+                    rdfs:range xsd:anyURI ;
+                    rdfs:label "software package uri" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#softwareVersion
+:softwareVersion rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Software ;
+                 rdfs:range xsd:string ;
+                 rdfs:label "software version" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#solverMethod
+:solverMethod rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Solver ;
+              rdfs:range xsd:string ;
+              rdfs:label "model solver method" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#speed
+:speed rdf:type owl:DatatypeProperty ;
+       rdfs:domain :CarInitialConditions ;
+       rdfs:range xsd:float ;
+       rdfs:label "car speed" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#successfullyReproduced
+:successfullyReproduced rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :ReproductionAssesment ;
+                        rdfs:range xsd:boolean ;
+                        rdfs:label "successfully reproduced" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#timeStepValue
+:timeStepValue rdf:type owl:DatatypeProperty ;
+               rdfs:domain :TimeStep ;
+               rdfs:range xsd:decimal ;
+               rdfs:label "time step value" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/rdfs-etEllerAnnet#Activity
+:Activity rdf:type owl:Class ;
+          rdfs:subClassOf <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#accomplishment> ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :dateConducted ;
+                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:dateTime
+                          ] ;
+          rdfs:label "activities class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Agent
+:Agent rdf:type owl:Class ;
+       rdfs:subClassOf <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#agentive-physical-object> ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasName ;
+                         owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onDataRange xsd:string
+                       ] ;
+       rdfs:label "agent class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#CPUNode
+:CPUNode rdf:type owl:Class ;
+         rdfs:subClassOf :ComputeNode ;
+         owl:disjointWith :GPUNode ;
+         rdfs:label "cpu node" ;
+         <http://www.w3.org/2004/02/skos/core#definition> "A ComputeNode that executes computations on central processing units." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#CarInitialConditions
+:CarInitialConditions rdf:type owl:Class ;
+                      rdfs:subClassOf :Setting ;
+                      rdfs:label "car initial conditions" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ComputeNode
+:ComputeNode rdf:type owl:Class ;
+             rdfs:subClassOf :Hardware ;
+             rdfs:label "Compute node" ;
+             <http://www.w3.org/2004/02/skos/core#definition> "A Hardware device on which simulation runs are executed." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ContainerDependency
+:ContainerDependency rdf:type owl:Class ;
+                     rdfs:subClassOf :ContainerImage ;
+                     rdfs:label "Container depedency" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ContainerImage
+:ContainerImage rdf:type owl:Class ;
+                rdfs:subClassOf :Software ;
+                owl:disjointWith :SoftwarePackage ;
+                rdfs:label "container image" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#DataProcessing
+:DataProcessing rdf:type owl:Class ;
+                rdfs:subClassOf :Activity ;
+                rdfs:label "Dataprocessing class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Dataset
+:Dataset rdf:type owl:Class ;
+         rdfs:subClassOf :InformationObject ;
+         rdfs:label "dataset" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Developer
+:Developer rdf:type owl:Class ;
+           rdfs:subClassOf :Persons ;
+           rdfs:label "developer" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ExternalDataset
+:ExternalDataset rdf:type owl:Class ;
+                 rdfs:subClassOf :Dataset ;
+                 rdfs:label "external dataset" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#GPUNode
+:GPUNode rdf:type owl:Class ;
+         rdfs:subClassOf :ComputeNode ;
+         rdfs:label "gpu node" ;
+         <http://www.w3.org/2004/02/skos/core#definition> "A ComputeNode that executes computations on graphics processing units." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Hardware
+:Hardware rdf:type owl:Class ;
+          rdfs:subClassOf <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-physical-object> ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hostname ;
+                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:string
+                          ] ;
+          rdfs:label "hardware class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#InformationObject
+:InformationObject rdf:type owl:Class ;
+                   rdfs:subClassOf <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-social-object> ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty :hasIdentifier ;
+                                     owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onDataRange xsd:string
+                                   ] ;
+                   owl:hasKey ( :hasIdentifier
+                              ) ;
+                   rdfs:label "information object class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ModelParameter
+:ModelParameter rdf:type owl:Class ;
+                rdfs:subClassOf :Setting ;
+                rdfs:label "model parameter" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#NumericalResult
+:NumericalResult rdf:type owl:Class ;
+                 rdfs:subClassOf :Result ;
+                 owl:disjointWith :ObjectResult ;
+                 rdfs:label "Numerical result" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ObjectResult
+:ObjectResult rdf:type owl:Class ;
+              rdfs:subClassOf :Result ;
+              rdfs:label "Object result" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#OriginalRun
+:OriginalRun rdf:type owl:Class ;
+             rdfs:subClassOf :SimulationRun ;
+             owl:disjointWith :ReproductionRun ;
+             rdfs:label "original run" ;
+             <http://www.w3.org/2004/02/skos/core#definition> "A SimulationRun that is the first execution to produce a set of results, which later runs may attempt to reproduce." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Persons
+:Persons rdf:type owl:Class ;
+         rdfs:subClassOf :Agent ;
+         rdfs:label "person(s)" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#PostProcessing
+:PostProcessing rdf:type owl:Class ;
+                rdfs:subClassOf :DataProcessing ;
+                rdfs:label "postprocessing ig" ;
+                <http://www.w3.org/2004/02/skos/core#definition> "A DataProcessing activity that transforms the output of a simulation run, e.g. into figure or table data." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#PreProcessing
+:PreProcessing rdf:type owl:Class ;
+               rdfs:subClassOf :DataProcessing ;
+               rdfs:label "preprocessing ig" ;
+               <http://www.w3.org/2004/02/skos/core#definition> "A DataProcessing activity that prepares data before it is used as input to a simulation run." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#QualityReviewer
+:QualityReviewer rdf:type owl:Class ;
+                 rdfs:subClassOf :Persons ;
+                 rdfs:label "quality reviewer" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#RandomSeed
+:RandomSeed rdf:type owl:Class ;
+            rdfs:subClassOf :Setting ;
+            rdfs:label "random seed parameter" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ReproductionAssesment
+:ReproductionAssesment rdf:type owl:Class ;
+                       rdfs:subClassOf :Activity ;
+                       rdfs:label "reproduction assesment" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ReproductionRun
+:ReproductionRun rdf:type owl:Class ;
+                 rdfs:subClassOf :SimulationRun ;
+                 rdfs:label "reproduction run" ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "A SimulationRun that re-executes the recorded configuration of an original run in order to re-obtain its results." .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Result
+:Result rdf:type owl:Class ;
+        rdfs:subClassOf <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-social-object> ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty [ owl:inverseOf :outputResult
+                                         ] ;
+                          owl:someValuesFrom :SimulationRun
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :createdAt ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onDataRange xsd:dateTime
+                        ] ;
+        rdfs:label "result class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#ScalarResult
+:ScalarResult rdf:type owl:Class ;
+              rdfs:subClassOf :NumericalResult ;
+              owl:disjointWith :Vector ;
+              rdfs:label "scalar result" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Setting
+:Setting rdf:type owl:Class ;
+         rdfs:subClassOf :InformationObject ;
+         rdfs:label "setting" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#SimulationModel
+:SimulationModel rdf:type owl:Class ;
+                 rdfs:subClassOf <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-social-object> ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hasName ;
+                                   owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onDataRange xsd:string
+                                 ] ;
+                 rdfs:label "Simulation model class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#SimulationRun
+:SimulationRun rdf:type owl:Class ;
+               rdfs:subClassOf :Activity ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :computeNodeUsed ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :ComputeNode
+                               ] ;
+               owl:hasKey ( :runURI
+                          ) ;
+               rdfs:label "simulation run" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Software
+:Software rdf:type owl:Class ;
+          rdfs:subClassOf <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-social-object> ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :softwareVersion ;
+                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:string
+                          ] ;
+          rdfs:label "software class" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#SoftwarePackage
+:SoftwarePackage rdf:type owl:Class ;
+                 rdfs:subClassOf :Software ;
+                 rdfs:label "SoftwarePackage" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#SoftwarePackageDependency
+:SoftwarePackageDependency rdf:type owl:Class ;
+                           rdfs:subClassOf :SoftwarePackage ;
+                           rdfs:label "SoftwarePackage depedency" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Solver
+:Solver rdf:type owl:Class ;
+        rdfs:subClassOf :Setting ;
+        rdfs:label "solver" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#TimeSeriesResult
+:TimeSeriesResult rdf:type owl:Class ;
+                  rdfs:subClassOf :ObjectResult ;
+                  rdfs:label "TimeSeries result" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#TimeStep
+:TimeStep rdf:type owl:Class ;
+          rdfs:subClassOf :Setting ;
+          rdfs:label "time step" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#User
+:User rdf:type owl:Class ;
+      rdfs:subClassOf :Persons ;
+      rdfs:label "user" .
+
+
+###  http://example.org/rdfs-etEllerAnnet#Vector
+:Vector rdf:type owl:Class ;
+        rdfs:subClassOf :NumericalResult ;
+        rdfs:label "vector result" .
+
+
+###  http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#accomplishment
+<http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#accomplishment> rdf:type owl:Class .
+
+
+###  http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#agentive-physical-object
+<http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#agentive-physical-object> rdf:type owl:Class .
+
+
+###  http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-physical-object
+<http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-physical-object> rdf:type owl:Class .
+
+
+###  http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-social-object
+<http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#non-agentive-social-object> rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/sim-data#Jerry
+<http://example.org/sim-data#Jerry> rdf:type owl:NamedIndividual ,
+                                             :QualityReviewer ;
+                                    :hasName "Jerry Lund" ;
+                                    rdfs:label "Jerry" .
+
+
+###  http://example.org/sim-data#JerryReproductionAssesment
+<http://example.org/sim-data#JerryReproductionAssesment> rdf:type owl:NamedIndividual ,
+                                                                  :ReproductionAssesment ;
+                                                         :originalRun <http://example.org/sim-data#KiarasRun> ;
+                                                         :reproductionRun <http://example.org/sim-data#TomsRun> ;
+                                                         :responsibleAgent <http://example.org/sim-data#Jerry> ;
+                                                         :dateConducted "2024-03-15T10:30:00"^^xsd:dateTime ;
+                                                         :successfullyReproduced "false"^^xsd:boolean ;
+                                                         rdfs:label "Jerry's reproduction assesment" .
+
+
+###  http://example.org/sim-data#Kiara
+<http://example.org/sim-data#Kiara> rdf:type owl:NamedIndividual ,
+                                             :Developer ;
+                                    :hasName "Kiara Hansen" ;
+                                    rdfs:label "Kiara" .
+
+
+###  http://example.org/sim-data#KiaraComputeNode
+<http://example.org/sim-data#KiaraComputeNode> rdf:type owl:NamedIndividual ,
+                                                        :ComputeNode ;
+                                               :hostname "kiara-laptop" ;
+                                               :operatingSystem "Linux Fedora 42" ;
+                                               rdfs:label "Kiara compute node" .
+
+
+###  http://example.org/sim-data#KiaraDataset
+<http://example.org/sim-data#KiaraDataset> rdf:type owl:NamedIndividual ,
+                                                    :ExternalDataset ;
+                                           :externalDatasetURI "http://example.org/external_dataset"^^xsd:anyURI ;
+                                           :hasIdentifier "DS-0001" ;
+                                           rdfs:label "Kiara's external dataset" .
+
+
+###  http://example.org/sim-data#KiaraModel
+<http://example.org/sim-data#KiaraModel> rdf:type owl:NamedIndividual ,
+                                                  :SimulationModel ;
+                                         :developedBy <http://example.org/sim-data#Kiara> ;
+                                         :hasName "Car crash model" ;
+                                         :modelAbstract "Simulating forces on a car in a crash" ;
+                                         :modelURI "http://example.org/Kiaras_model"^^xsd:anyURI ;
+                                         rdfs:label "Kiara's simulation model" .
+
+
+###  http://example.org/sim-data#KiarasResult
+<http://example.org/sim-data#KiarasResult> rdf:type owl:NamedIndividual ,
+                                                    :ScalarResult ;
+                                           :createdAt "2024-01-15T12:00:00"^^xsd:dateTime ;
+                                           :numericalUnit "Newton" ;
+                                           :scalarValue "199.0"^^xsd:float ;
+                                           rdfs:label "Kiara's result" .
+
+
+###  http://example.org/sim-data#KiarasRun
+<http://example.org/sim-data#KiarasRun> rdf:type owl:NamedIndividual ,
+                                                 :OriginalRun ;
+                                        :computeNodeUsed <http://example.org/sim-data#KiaraComputeNode> ;
+                                        :datasetUsed <http://example.org/sim-data#KiaraDataset> ;
+                                        :modelUsed <http://example.org/sim-data#KiaraModel> ;
+                                        :outputResult <http://example.org/sim-data#KiarasResult> ;
+                                        :responsibleAgent <http://example.org/sim-data#Kiara> ;
+                                        :dateConducted "2024-01-15T10:30:00"^^xsd:dateTime ;
+                                        :runURI "http://example.org/kiara_run"^^xsd:anyURI ;
+                                        rdfs:label "Kiara's run" .
+
+
+###  http://example.org/sim-data#Tom
+<http://example.org/sim-data#Tom> rdf:type owl:NamedIndividual ,
+                                           :User ;
+                                  :hasName "Tom Berg" ;
+                                  rdfs:label "Tom" .
+
+
+###  http://example.org/sim-data#TomComputeNode
+<http://example.org/sim-data#TomComputeNode> rdf:type owl:NamedIndividual ,
+                                                      :ComputeNode ;
+                                             :hostname "tom-laptop" ;
+                                             :operatingSystem "Windows 11" ;
+                                             rdfs:label "Tom's compute node" .
+
+
+###  http://example.org/sim-data#TomsResult
+<http://example.org/sim-data#TomsResult> rdf:type owl:NamedIndividual ,
+                                                  :ScalarResult ;
+                                         :createdAt "2024-02-15T12:00:00"^^xsd:dateTime ;
+                                         :numericalUnit "Newton" ;
+                                         :scalarValue "180000.0"^^xsd:float ;
+                                         rdfs:label "Tom's result" .
+
+
+###  http://example.org/sim-data#TomsRun
+<http://example.org/sim-data#TomsRun> rdf:type owl:NamedIndividual ,
+                                               :ReproductionRun ;
+                                      :computeNodeUsed <http://example.org/sim-data#TomComputeNode> ;
+                                      :datasetUsed <http://example.org/sim-data#KiaraDataset> ;
+                                      :modelUsed <http://example.org/sim-data#KiaraModel> ;
+                                      :outputResult <http://example.org/sim-data#TomsResult> ;
+                                      :reproduces <http://example.org/sim-data#KiarasRun> ;
+                                      :responsibleAgent <http://example.org/sim-data#Tom> ;
+                                      :dateConducted "2024-02-15T10:30:00"^^xsd:dateTime ;
+                                      :runURI "http://example.org/tom_run"^^xsd:anyURI ;
+                                      rdfs:label "Tom's run" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Activity
+                :Agent
+                :Hardware
+                :InformationObject
+                :Result
+                :SimulationModel
+                :Software
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
