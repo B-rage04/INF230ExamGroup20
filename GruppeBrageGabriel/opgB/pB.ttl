@@ -1,0 +1,172 @@
+@base <https://home.bawue.de/~horsch/teaching/inf230/lab/data#>.
+
+# these are always needed
+#
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix xs: <http://www.w3.org/2001/XMLSchema#>.
+
+# common for annotating datasets: Dublin Core (DC)
+#
+@prefix dcterms: <http://purl.org/dc/terms/>.
+
+@prefix b: <https://home.bawue.de/~horsch/teaching/inf230/lab/inf230-oppgaave-B.html#>.
+
+# some basic metadata
+#
+<https://home.bawue.de/~horsch/teaching/inf230/material/group5.ttl> a owl:Ontology;
+   dcterms:title "Uncertainties and errors in physical quantities, group 5"@en;
+   dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
+
+
+
+### PhysicalThing ###
+
+b:PhysicalThing a owl:Class;
+   skos:definition "physical object that has at least one measurement"@en;
+   rdfs:comment "any measurable physical object"@en.
+
+### Measurement ###
+
+b:Measurement a owl:Class;
+   skos:definition "quality of a physical thing that has been measured, expressed by a value and a unit"@en;
+   rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty b:UncertaintyAbsolute;
+      owl:cardinality "1"
+   ];
+   rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty b:MeasuredValue;
+      owl:cardinality "1"
+   ];
+   rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty b:ErrorAbsolute;
+      owl:cardinality "1"
+   ].
+
+
+
+
+### SIMeasurement ###
+
+b:SIMeasurement a owl:Class;
+   rdfs:subClassOf b:Measurement;
+   skos:definition "measurement of one of the seven SI specs"@en;
+      rdfs:subClassOf [
+      a owl:Restriction;
+      owl:onProperty b:SIUnit;
+      owl:cardinality "1"
+   ].
+
+
+### Length ###
+
+b:Length a owl:Class;
+   rdfs:subClassOf b:SIMeasurement;
+   skos:definition "base measurement of the physical thing along one dimension"@en.
+
+### Mass ###
+
+b:Mass a owl:Class;
+   rdfs:subClassOf b:SIMeasurement;
+   skos:definition "base measurement of the amount of matter in a physical thing"@en.
+
+### Time ###
+
+b:Time a owl:Class;
+   rdfs:subClassOf b:SIMeasurement;
+   skos:definition "base measurement of a duration"@en.
+
+### ElectricCurrent ###
+
+b:ElectricCurrent a owl:Class;
+   rdfs:subClassOf b:SIMeasurement;
+   skos:definition "base measurement of the electric charge through a physical thing"@en.
+
+### Temperature ###
+
+b:Temperature a owl:Class;
+   rdfs:subClassOf b:SIMeasurement;
+   skos:definition "base measurement of the thermal energy"@en.
+
+### AmountOfSubstance ###
+
+b:AmountOfSubstance a owl:Class;
+   rdfs:subClassOf b:SIMeasurement;
+   skos:altLabel "mol"@en;
+   skos:definition "base measurement of the number of entities"@en.
+
+### LuminousIntensity ###
+
+b:LuminousIntensity a owl:Class;
+   rdfs:subClassOf b:SIMeasurement;
+   skos:altLabel "light level"@en;
+   skos:definition "light emitted by a physical thing"@en.
+
+
+### Datatype properties ###
+
+b:MeasuredValue a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:BoundValue a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:MaximumValue a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:MinimumValue a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:UncertaintyAbsolute a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:UncertaintyPercent a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:ErrorAbsolute a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:ErrorPercent a owl:DatatypeProperty;
+    rdfs:domain b:Measurement;
+    rdfs:range xs:float.
+
+b:SIUnit a owl:DatatypeProperty;
+    rdfs:domain b:SIMeasurement;
+    rdfs:range [
+        a rdfs:Datatype;
+        owl:oneOf (
+            "m" "kg" "s" "A" "K" "mol" "cd"
+        )
+    ].
+
+### Object Propertied ###
+
+b:HasMeasurement a owl:ObjectProperty;
+   rdfs:domain b:PhysicalThing;
+   rdfs:range b:Measurement.
+
+b:MeasurementOf a owl:ObjectProperty;
+   owl:inverseOf b:HasMeasurement.
+
+
+
+### ABox test ###
+
+#<TableLength> a b:Length;
+#   b:SIUnit "m";
+#   b:MeasuredValue "30.4";
+#   b:UncertaintyAbsolute "0.7";
+#   b:ErrorAbsolute "0";
+#   b:ErrorPercent "0".

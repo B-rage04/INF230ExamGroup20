@@ -1,0 +1,369 @@
+<mxfile host="Electron" modified="2026-10-06T20:52:26.554Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.0.4 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="5M9f7flbMEtjXGSjesbN" version="24.0.4" type="device">
+  <diagram name="Page-1" id="GCRVoElC9gYw-DT2XDpw">
+    <mxGraphModel dx="1909" dy="1216" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-1" target="pIXeo8ZbLbLDVIlbb9HA-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-67" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;HasMeasurement&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-10">
+          <mxGeometry x="-0.0357" y="1" relative="1" as="geometry">
+            <mxPoint x="-99" y="69" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-1" value="PhysicalThing&lt;br&gt;Table" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="10" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-2" target="pIXeo8ZbLbLDVIlbb9HA-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-71" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;MeasuredValue&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-7">
+          <mxGeometry x="0.2141" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-2" target="pIXeo8ZbLbLDVIlbb9HA-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-72" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-8">
+          <mxGeometry x="-0.2675" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-74" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;UncertaintyAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-8">
+          <mxGeometry x="-0.3221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-2" target="pIXeo8ZbLbLDVIlbb9HA-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-75" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;ErrorAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-9">
+          <mxGeometry x="0.4758" y="-1" relative="1" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-2" value="Width&lt;br&gt;Table" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="200" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-3" value="1.600" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-4" value="0.001" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-5" value="0.002" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-76" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" target="pIXeo8ZbLbLDVIlbb9HA-85" source="pIXeo8ZbLbLDVIlbb9HA-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="140" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-77" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;HasMeasurement&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-76">
+          <mxGeometry x="-0.0357" y="1" relative="1" as="geometry">
+            <mxPoint x="-1" y="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-78" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-85" target="pIXeo8ZbLbLDVIlbb9HA-86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-79" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;MeasuredValue&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-78">
+          <mxGeometry x="0.2141" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-85" target="pIXeo8ZbLbLDVIlbb9HA-87">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-81" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-80">
+          <mxGeometry x="-0.2675" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-82" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;UncertaintyAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-80">
+          <mxGeometry x="-0.3221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-83" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-85" target="pIXeo8ZbLbLDVIlbb9HA-88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-84" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;ErrorAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-83">
+          <mxGeometry x="0.4758" y="-1" relative="1" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-85" value="Depth&lt;br&gt;Table" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="200" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-86" value="0.800" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-87" value="0.001" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-88" value="0.001" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-89" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" target="pIXeo8ZbLbLDVIlbb9HA-98" source="pIXeo8ZbLbLDVIlbb9HA-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1310" y="300" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-90" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;HasMeasurement&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-89">
+          <mxGeometry x="-0.0357" y="1" relative="1" as="geometry">
+            <mxPoint x="98" y="101" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-91" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-98" target="pIXeo8ZbLbLDVIlbb9HA-99">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-92" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;MeasuredValue&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-91">
+          <mxGeometry x="0.2141" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-93" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-98" target="pIXeo8ZbLbLDVIlbb9HA-100">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-94" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-93">
+          <mxGeometry x="-0.2675" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-95" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;UncertaintyAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-93">
+          <mxGeometry x="-0.3221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-96" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-98" target="pIXeo8ZbLbLDVIlbb9HA-101">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-97" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;ErrorAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-96">
+          <mxGeometry x="0.4758" y="-1" relative="1" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-98" value="Height&lt;br&gt;Table" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="200" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-99" value="0.750" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-100" value="0.001" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-101" value="0.000" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-102" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" target="pIXeo8ZbLbLDVIlbb9HA-111" source="pIXeo8ZbLbLDVIlbb9HA-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1700" y="420" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-103" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;HasMeasurement&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-102">
+          <mxGeometry x="-0.0357" y="1" relative="1" as="geometry">
+            <mxPoint x="300" y="101" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-104" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-111" target="pIXeo8ZbLbLDVIlbb9HA-112">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-105" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;MeasuredValue&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-104">
+          <mxGeometry x="0.2141" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-111" target="pIXeo8ZbLbLDVIlbb9HA-113">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-107" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-106">
+          <mxGeometry x="-0.2675" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-108" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;UncertaintyAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-106">
+          <mxGeometry x="-0.3221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-109" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-111" target="pIXeo8ZbLbLDVIlbb9HA-114">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-110" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;ErrorAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-109">
+          <mxGeometry x="0.4758" y="-1" relative="1" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-111" value="Mass&lt;br&gt;Table" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="200" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-112" value="25.0" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-113" value="0.1" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-114" value="0.2" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-115" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-117" target="pIXeo8ZbLbLDVIlbb9HA-125">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-116" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;HasMeasurement&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-115">
+          <mxGeometry x="-0.0357" y="1" relative="1" as="geometry">
+            <mxPoint x="-99" y="69" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-117" value="PhysicalThing&lt;br&gt;Table" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="690" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-118" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-125" target="pIXeo8ZbLbLDVIlbb9HA-126">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-119" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;MeasuredValue&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-118">
+          <mxGeometry x="0.2141" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-120" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-125" target="pIXeo8ZbLbLDVIlbb9HA-127">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-121" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-120">
+          <mxGeometry x="-0.2675" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-122" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;UncertaintyAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-120">
+          <mxGeometry x="-0.3221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-123" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-125" target="pIXeo8ZbLbLDVIlbb9HA-128">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-124" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;ErrorAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-123">
+          <mxGeometry x="0.4758" y="-1" relative="1" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-125" value="Width&lt;br&gt;Room" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="880" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-126" value="4.00" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-127" value="0.01" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-128" value="0.02" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-129" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-117" target="pIXeo8ZbLbLDVIlbb9HA-138">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="820" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-130" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;HasMeasurement&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-129">
+          <mxGeometry x="-0.0357" y="1" relative="1" as="geometry">
+            <mxPoint x="-1" y="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-131" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-138" target="pIXeo8ZbLbLDVIlbb9HA-139">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-132" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;MeasuredValue&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-131">
+          <mxGeometry x="0.2141" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-133" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-138" target="pIXeo8ZbLbLDVIlbb9HA-140">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-134" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-133">
+          <mxGeometry x="-0.2675" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-135" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;UncertaintyAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-133">
+          <mxGeometry x="-0.3221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-136" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-138" target="pIXeo8ZbLbLDVIlbb9HA-141">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-137" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;ErrorAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-136">
+          <mxGeometry x="0.4758" y="-1" relative="1" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-138" value="Depth&lt;br&gt;Room" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="880" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-139" value="3.00" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-140" value="0.01" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-141" value="0.01" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-142" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-117" target="pIXeo8ZbLbLDVIlbb9HA-151">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1310" y="980" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-143" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;HasMeasurement&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-142">
+          <mxGeometry x="-0.0357" y="1" relative="1" as="geometry">
+            <mxPoint x="98" y="101" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-144" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-151" target="pIXeo8ZbLbLDVIlbb9HA-152">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-145" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;MeasuredValue&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-144">
+          <mxGeometry x="0.2141" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-146" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-151" target="pIXeo8ZbLbLDVIlbb9HA-153">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-147" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-146">
+          <mxGeometry x="-0.2675" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-148" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;UncertaintyAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-146">
+          <mxGeometry x="-0.3221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-149" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="pIXeo8ZbLbLDVIlbb9HA-151" target="pIXeo8ZbLbLDVIlbb9HA-154">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-150" value="&lt;div style=&quot;color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); font-family: Consolas, &amp;quot;Courier New&amp;quot;, monospace; font-size: 14px; line-height: 19px; white-space-collapse: preserve;&quot;&gt;ErrorAbsolute&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="pIXeo8ZbLbLDVIlbb9HA-149">
+          <mxGeometry x="0.4758" y="-1" relative="1" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-151" value="Themptarure&lt;br&gt;Room" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="880" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-152" value="295.15" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-153" value="0.5" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pIXeo8ZbLbLDVIlbb9HA-154" value="0.3" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="1030" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
