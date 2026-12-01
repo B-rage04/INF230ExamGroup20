@@ -1,0 +1,38 @@
+drop database INF230G20;
+create database INF230G20;
+use INF230G20;
+
+create table measurements(
+    measurement_id smallint,
+    measurement_title varchar(32),
+    MeasuredValue float,
+    UncertaintyAbsolute float,
+    ErrorAbsolute float,
+    is_SI bool,
+    is_length bool,
+    is_mass bool,
+    is_time bool,
+    is_ElectricCurrent bool,
+    is_temperature bool,
+    is_mol bool,
+
+    primary key(measurement_id)
+);
+
+create table PhysicalThing(
+    physical_thing_id smallint,
+    physical_thing_title varchar(32),
+
+    primary key(physical_thing_id)
+);
+
+create table hasMeasurement(
+    measurement_id smallint,
+    physical_thing_id smallint,
+    
+    primary key(measurement_id, physical_thing_id),
+    
+    foreign key(measurement_id) references measurements(measurement_id),
+    foreign key(physical_thing_id) references PhysicalThing(physical_thing_id)
+);
+

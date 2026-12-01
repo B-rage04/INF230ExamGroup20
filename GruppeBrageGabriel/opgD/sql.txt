@@ -30,8 +30,8 @@ create table hasMeasurement(
     physical_thing_id smallint,
     primary key(measurement_id, physical_thing_id),
     
-    foreign key(measurement_id) references measurements,
-    foreign key(physical_thing_id) references PhysicalThing
+    foreign key(measurement_id) references measurements(measurement_id),
+    foreign key(physical_thing_id) references PhysicalThing(physical_thing_id)
 );
 
 insert into PhysicalThing values
