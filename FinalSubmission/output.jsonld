@@ -1,0 +1,241 @@
+{
+  "@context": {
+    "brick": "https://brickschema.org/schema/Brick#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "data": "https://home.bawue.de/~horsch/teaching/inf230/lab/data#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcam": "http://purl.org/dc/dcam/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "org": "http://www.w3.org/ns/org#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "tp": "https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html#",
+    "vann": "http://purl.org/vocab/vann/",
+    "void": "http://rdfs.org/ns/void#",
+    "wgs": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "data:Measurement3",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Length"
+      ],
+      "rdfs:label": "TableHeight",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.0"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "0.75"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      }
+    },
+    {
+      "@id": "data:PhysicalThing1",
+      "@type": "tp:PhysicalThing",
+      "rdfs:label": "Table",
+      "tp:HasMeasurement": [
+        {
+          "@id": "data:Measurement1"
+        },
+        {
+          "@id": "data:Measurement2"
+        },
+        {
+          "@id": "data:Measurement3"
+        },
+        {
+          "@id": "data:Measurement4"
+        }
+      ],
+      "tp:Name": "Table"
+    },
+    {
+      "@id": "data:Measurement4",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Mass"
+      ],
+      "rdfs:label": "TableMass",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.2"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "25.0"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.1"
+      }
+    },
+    {
+      "@id": "data:Measurement1",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Length"
+      ],
+      "rdfs:label": "TableWidth",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.002"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "1.6"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      }
+    },
+    {
+      "@id": "data:Measurement2",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Length"
+      ],
+      "rdfs:label": "TableDepth",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "0.8"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      }
+    },
+    {
+      "@id": "data:Measurement5",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Length"
+      ],
+      "rdfs:label": "RoomWidth",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.02"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "4.0"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing2"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.01"
+      }
+    },
+    {
+      "@id": "data:PhysicalThing2",
+      "@type": "tp:PhysicalThing",
+      "rdfs:label": "Room",
+      "tp:HasMeasurement": [
+        {
+          "@id": "data:Measurement5"
+        },
+        {
+          "@id": "data:Measurement6"
+        },
+        {
+          "@id": "data:Measurement7"
+        }
+      ],
+      "tp:Name": "Room"
+    },
+    {
+      "@id": "data:Measurement6",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Length"
+      ],
+      "rdfs:label": "RoomDepth",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.01"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "3.0"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing2"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.01"
+      }
+    },
+    {
+      "@id": "data:Measurement7",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Temperature"
+      ],
+      "rdfs:label": "RoomTemperature",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.3"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "295.15"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing2"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.5"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-drop database INF230G20;
-create database INF230G20;
-use INF230G20;
+drop database g20E;
+create database g20E;
+use g20E;
 
 create table measurements(
     measurement_id smallint,
@@ -35,4 +35,3 @@ create table hasMeasurement(
     foreign key(measurement_id) references measurements(measurement_id),
     foreign key(physical_thing_id) references PhysicalThing(physical_thing_id)
 );
-
