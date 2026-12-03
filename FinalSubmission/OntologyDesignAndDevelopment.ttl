@@ -2,47 +2,17 @@
 #
 # Topic: uncertainties and errors in physical quantities
 #
-# Out Competancy questions are:
+# Our Competancy questions are:
 #
-#### Chemist
-# Which measurements have less than 10% uncertanty?
-# What is the given measurments uncertanty? 
-#### Engineer
-# What is the smallest possible value an object can have, given its uncertanty?
-# What is the smallest value of uncertanty an object can have given certain circumstances?
-#### Student
-# what are the values to the properties to the objects?
-# which unit is the measure of the property given for a given object?
-
-### NB!!!! Disse fikk kommentaren 
-# The scope and personas are reasonable, but some competency questions should be more precise and clearly 
-# answerable from the ontology. For example, instead of “What are the values to the properties to the objects?”, 
-# use “What is the measured value and unit of a given physical property of an object?”
-
-
-
-## Jeg foreslår at vi gjør endringer på noen av kompetanse spørsmålene og heller bruker disse
-
 # What is the given measurments uncertanty?
 # What measurements have been made of a physical object?
 # How big is the difference between the measured value and the true value? (The error)
 # What is the measured value of a physical object?
-# What type of measurement is made? eller (What unit is the measurement made in?)
-# ****** Mangler et spørsmål!!!!! ********************************************************************************************************************************
+# What type of measurement is made?
+# How precise is the measurement?
 
-
-
-
-### Vi fikk også disse tilbakemeldingene på innlevering C
-# Add the required SIUnit values to all SIMeasurement instances, fix the instance reference  (<Table> vs c:Table).
-# Make the knowledge graph more complete since it only shows a subset of the ABox and omits several individuals and relationships
-# (e.g., Room measurements, measurementOf links)
-
-### Vi må også fikse Genus differentia definisjonene våre siden de ble tatt opp som dårlige eksempler i forelesning.
 
 @base <https://home.bawue.de/~horsch/teaching/inf230/lab/data#>.
-
-# these are always needed
 
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
@@ -50,19 +20,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#>.
 @prefix xs: <http://www.w3.org/2001/XMLSchema#>.
 
-# common for annotating datasets: Dublin Core (DC)
-#
-@prefix dcterms: <http://purl.org/dc/terms/>.
-
 @prefix tp: <https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html#>. 
-
-# some basic metadata
-#
-<https://home.bawue.de/~horsch/teaching/inf230/material/group5.ttl> a owl:Ontology;
-   dcterms:title "Uncertainties and errors in physical quantities, group 5"@en;
-   dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
-
-
 
 ### PhysicalThing ###
 
@@ -80,12 +38,10 @@ tp:PhysicalThing a owl:Class;
     owl:minCardinality "1"
    ].
 
-
-
 ### Measurement ###
 
 tp:Measurement a owl:Class;
-   skos:definition "quality of a physical thing that has been measured, expressed by a value and a unit"@en;
+   skos:definition ""@en;
     rdfs:subClassOf [
       a owl:Restriction;
       owl:onProperty tp:MeasurementOf;
@@ -107,8 +63,6 @@ tp:Measurement a owl:Class;
       owl:cardinality "1"
    ].
 
-
-
 ### SIMeasurement ###
 
 tp:SIMeasurement a owl:Class;
@@ -119,7 +73,6 @@ tp:SIMeasurement a owl:Class;
       owl:onProperty tp:SIUnit;
       owl:cardinality "1"
    ].
-
 
 ### Length ###
 
@@ -195,17 +148,10 @@ tp:MeasurementOf a owl:ObjectProperty,
    owl:inverseOf tp:HasMeasurement.
    
 
-
-
-
 ### ========================= ABox ========================== ###
-
-
 
 # table has length, width, hight and mass measurements
 # room has length, width, hight and temperature measurements
-
-### ABox ###
 
 # Things
 <Table> a tp:PhysicalThing;
