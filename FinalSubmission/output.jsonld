@@ -33,30 +33,6 @@
   },
   "@graph": [
     {
-      "@id": "data:Measurement3",
-      "@type": [
-        "tp:Measurement",
-        "tp:SIMeasurement",
-        "tp:Length"
-      ],
-      "rdfs:label": "TableHeight",
-      "tp:ErrorAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.0"
-      },
-      "tp:MeasuredValue": {
-        "@type": "xsd:float",
-        "@value": "0.75"
-      },
-      "tp:MeasurementOf": {
-        "@id": "data:PhysicalThing1"
-      },
-      "tp:UncertaintyAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.001"
-      }
-    },
-    {
       "@id": "data:PhysicalThing1",
       "@type": "tp:PhysicalThing",
       "rdfs:label": "Table",
@@ -77,30 +53,6 @@
       "tp:Name": "Table"
     },
     {
-      "@id": "data:Measurement4",
-      "@type": [
-        "tp:Measurement",
-        "tp:SIMeasurement",
-        "tp:Mass"
-      ],
-      "rdfs:label": "TableMass",
-      "tp:ErrorAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.2"
-      },
-      "tp:MeasuredValue": {
-        "@type": "xsd:float",
-        "@value": "25.0"
-      },
-      "tp:MeasurementOf": {
-        "@id": "data:PhysicalThing1"
-      },
-      "tp:UncertaintyAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.1"
-      }
-    },
-    {
       "@id": "data:Measurement1",
       "@type": [
         "tp:Measurement",
@@ -115,30 +67,6 @@
       "tp:MeasuredValue": {
         "@type": "xsd:float",
         "@value": "1.6"
-      },
-      "tp:MeasurementOf": {
-        "@id": "data:PhysicalThing1"
-      },
-      "tp:UncertaintyAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.001"
-      }
-    },
-    {
-      "@id": "data:Measurement2",
-      "@type": [
-        "tp:Measurement",
-        "tp:SIMeasurement",
-        "tp:Length"
-      ],
-      "rdfs:label": "TableDepth",
-      "tp:ErrorAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.001"
-      },
-      "tp:MeasuredValue": {
-        "@type": "xsd:float",
-        "@value": "0.8"
       },
       "tp:MeasurementOf": {
         "@id": "data:PhysicalThing1"
@@ -173,44 +101,27 @@
       }
     },
     {
-      "@id": "data:PhysicalThing2",
-      "@type": "tp:PhysicalThing",
-      "rdfs:label": "Room",
-      "tp:HasMeasurement": [
-        {
-          "@id": "data:Measurement5"
-        },
-        {
-          "@id": "data:Measurement6"
-        },
-        {
-          "@id": "data:Measurement7"
-        }
-      ],
-      "tp:Name": "Room"
-    },
-    {
-      "@id": "data:Measurement6",
+      "@id": "data:Measurement3",
       "@type": [
         "tp:Measurement",
         "tp:SIMeasurement",
         "tp:Length"
       ],
-      "rdfs:label": "RoomDepth",
+      "rdfs:label": "TableHeight",
       "tp:ErrorAbsolute": {
         "@type": "xsd:float",
-        "@value": "0.01"
+        "@value": "0.0"
       },
       "tp:MeasuredValue": {
         "@type": "xsd:float",
-        "@value": "3.0"
+        "@value": "0.75"
       },
       "tp:MeasurementOf": {
-        "@id": "data:PhysicalThing2"
+        "@id": "data:PhysicalThing1"
       },
       "tp:UncertaintyAbsolute": {
         "@type": "xsd:float",
-        "@value": "0.01"
+        "@value": "0.001"
       }
     },
     {
@@ -235,6 +146,95 @@
       "tp:UncertaintyAbsolute": {
         "@type": "xsd:float",
         "@value": "0.5"
+      }
+    },
+    {
+      "@id": "data:PhysicalThing2",
+      "@type": "tp:PhysicalThing",
+      "rdfs:label": "Room",
+      "tp:HasMeasurement": [
+        {
+          "@id": "data:Measurement5"
+        },
+        {
+          "@id": "data:Measurement6"
+        },
+        {
+          "@id": "data:Measurement7"
+        }
+      ],
+      "tp:Name": "Room"
+    },
+    {
+      "@id": "data:Measurement2",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Length"
+      ],
+      "rdfs:label": "TableDepth",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "0.8"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      }
+    },
+    {
+      "@id": "data:Measurement4",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Mass"
+      ],
+      "rdfs:label": "TableMass",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.2"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "25.0"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.1"
+      }
+    },
+    {
+      "@id": "data:Measurement6",
+      "@type": [
+        "tp:Measurement",
+        "tp:SIMeasurement",
+        "tp:Length"
+      ],
+      "rdfs:label": "RoomDepth",
+      "tp:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.01"
+      },
+      "tp:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "3.0"
+      },
+      "tp:MeasurementOf": {
+        "@id": "data:PhysicalThing2"
+      },
+      "tp:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.01"
       }
     }
   ]
