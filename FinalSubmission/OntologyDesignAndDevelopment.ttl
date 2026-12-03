@@ -67,9 +67,8 @@
 ### PhysicalThing ###
 
 tp:PhysicalThing a owl:Class;
-#   skos:definition "physical object that has at least one measurement"@en;
    skos:definition "thing that is physical"@en;
-   rdfs:comment "any measurable physical object, needs to have at least one"@en;
+   rdfs:comment "any measurable physical object, needs to have at least one measurement in this ontolgy"@en;
    rdfs:subClassOf [
     a owl:Restriction;
     owl:onProperty tp:HasMeasurement;
@@ -114,7 +113,6 @@ tp:Measurement a owl:Class;
 
 tp:SIMeasurement a owl:Class;
    rdfs:subClassOf tp:Measurement;
-#   skos:definition "measurement of one of the seven SI specs"@en;
    skos:definition "measurement using the SI unit system"@en;
       rdfs:subClassOf [
       a owl:Restriction;
@@ -127,35 +125,30 @@ tp:SIMeasurement a owl:Class;
 
 tp:Length a owl:Class;
    rdfs:subClassOf tp:SIMeasurement;
-#   skos:definition "base measurement of the physical thing along one dimension"@en.
    skos:definition "SIMeasurement using the unit m (meters)"@en.
 
 ### Mass ###
 
 tp:Mass a owl:Class;
    rdfs:subClassOf tp:SIMeasurement;
-   skos:definition "base measurement of the amount of matter in a physical thing"@en.
    skos:definition "SIMeasurement using the unit kg (kilogram)"@en.
 
 ### Time ###
 
 tp:Time a owl:Class;
    rdfs:subClassOf tp:SIMeasurement;
-#   skos:definition "base measurement of a duration"@en.
    skos:definition "SIMeasurement using the unit s (seconds)"@en.
 
 ### ElectricCurrent ###
 
 tp:ElectricCurrent a owl:Class;
    rdfs:subClassOf tp:SIMeasurement;
-#   skos:definition "base measurement of the electric charge through a physical thing"@en.
    skos:definition "SIMeasurement using the unit A (ampere)"@en.
 
 ### Temperature ###
 
 tp:Temperature a owl:Class;
    rdfs:subClassOf tp:SIMeasurement;
-#   skos:definition "base measurement of the thermal energy"@en.
    skos:definition "SIMeasurement using the unit K (kelvin)"@en.
 
 ### AmountOfSubstance ###
@@ -163,37 +156,19 @@ tp:Temperature a owl:Class;
 tp:AmountOfSubstance a owl:Class;
    rdfs:subClassOf tp:SIMeasurement;
    skos:altLabel "mol"@en;
-#   skos:definition "base measurement of the number of entities"@en.
-   skos:definition "SIMeasurement using the unit mol"@en
+   skos:definition "SIMeasurement using the unit mol"@en.
 
 ### LuminousIntensity ###
 
 tp:LuminousIntensity a owl:Class;
    rdfs:subClassOf tp:SIMeasurement;
    skos:altLabel "light level"@en;
-   skos:definition "light emitted by a physical thing"@en.
-   skos:definition "SIMeasurement using the unit cd (candela)"@en
+   skos:definition "SIMeasurement using the unit cd (candela)"@en.
 
 
 ### Datatype properties ###
 
-
-###### Her også har vi lagt inn flere enn vi trenger, vet ikke helt om det bør fjernes eller om vi skal la det stå,
-###### men vi bruker jo bare tre av disse når vi lager A-boxen, og det er jo bare disse tre som også senere blir definert i SQL osv.
-
 tp:MeasuredValue a owl:DatatypeProperty;
-    rdfs:domain tp:Measurement;
-    rdfs:range xs:float.
-
-tp:BoundValue a owl:DatatypeProperty;
-    rdfs:domain tp:Measurement;
-    rdfs:range xs:float.
-
-tp:MaximumValue a owl:DatatypeProperty;
-    rdfs:domain tp:Measurement;
-    rdfs:range xs:float.
-
-tp:MinimumValue a owl:DatatypeProperty;
     rdfs:domain tp:Measurement;
     rdfs:range xs:float.
 
@@ -201,29 +176,9 @@ tp:UncertaintyAbsolute a owl:DatatypeProperty;
     rdfs:domain tp:Measurement;
     rdfs:range xs:float.
 
-tp:UncertaintyPercent a owl:DatatypeProperty;
-    rdfs:domain tp:Measurement;
-    rdfs:range xs:float.
-
 tp:ErrorAbsolute a owl:DatatypeProperty;
     rdfs:domain tp:Measurement;
     rdfs:range xs:float.
-
-tp:ErrorPercent a owl:DatatypeProperty;
-    rdfs:domain tp:Measurement;
-    rdfs:range xs:float.
-
-"""  Foreslår å fjerne denne helt siden det er implisitt fra hvilken type måling det er
-tp:SIUnit a owl:DatatypeProperty,
-        owl:FunctionalProperty;
-    rdfs:domain tp:SIMeasurement;
-    rdfs:range [
-        a rdfs:Datatype;
-        owl:oneOf (
-            "m" "kg" "s" "A" "K" "mol" "cd"
-        )
-    ].
-"""
 
 
 tp:Name a owl:DatatypeProperty;
@@ -245,20 +200,12 @@ tp:MeasurementOf a owl:ObjectProperty,
 
 ### ========================= ABox ========================== ###
 
-# length is a length measurement
-# Width is a length measurement
-# hight is a length measurement
 
-# m is a mass measurement
-# k is a temperature measurement
 
-# table has length, breath, hight as measurements and mass
-# waterbottle has length, breath, hight as measurements and mass
-# room has length, breath, hight as measurements and temperature
+# table has length, width, hight and mass measurements
+# room has length, width, hight and temperature measurements
 
 ### ABox ###
-
-# backbone
 
 # Things
 <Table> a tp:PhysicalThing;

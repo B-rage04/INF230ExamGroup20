@@ -27,6 +27,14 @@ def get_rows(filepath: str) -> list:
             rows.append(row)
     return rows
 
+
+try:
+    conn = mariadb.connect(
+        host="localhost",
+        port=3306,
+        user="root",
+        
+
 try:
     conn = mariadb.connect(
         user="group5",
@@ -99,9 +107,9 @@ cur.execute("""
     """)
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
-measurements = get_rows('opgE/measurements.csv')
-hasMeasurement = get_rows('opgE/hasMeasurement.csv')
-PhysicalThing = get_rows('opgE/PhysicalThing.csv')
+measurements = get_rows('GruppeBrageGabriel/opgE/measurements.csv')
+hasMeasurement = get_rows('GruppeBrageGabriel/opgE/hasMeasurement.csv')
+PhysicalThing = get_rows('GruppeBrageGabriel/opgE/PhysicalThing.csv')
 
 print("--------------------------------------------- Measurements ---------------------------------------------")
 for row in measurements:
@@ -119,5 +127,5 @@ for row in hasMeasurement:
     print(f"Inserted {row} into hasMeasurement")
 
 
-conn.commit() # <---------------- This god damn line
+conn.commit()
 conn.close()
