@@ -164,31 +164,36 @@ tp:MeasurementOf a owl:ObjectProperty,
    rdfs:label "Room";
    tp:HasMeasurement <RoomWidth>, <RoomDepth>, <RoomTemperature>.
 
+<Chair> a tp:PhysicalThing;
+   tp:Name "chair";
+   rdfs:label "Chair";
+   tp:HasMeasurement <ChairHeight>, <ChairWidth>
+
 # Table measurements
 <TableWidth> a tp:Length;
    rdfs:label "Table width";
-   tp:MeasurementOf tp:Table;
+   tp:MeasurementOf <Table>;
    tp:MeasuredValue "1.600"^^xs:float;
    tp:UncertaintyAbsolute "0.001"^^xs:float;
    tp:ErrorAbsolute "0.002"^^xs:float.
 
 <TableDepth> a tp:Length;
    rdfs:label "Table depth";
-   tp:MeasurementOf tp:Table;
+   tp:MeasurementOf <Table>;
    tp:MeasuredValue "0.800"^^xs:float;
    tp:UncertaintyAbsolute "0.001"^^xs:float;
    tp:ErrorAbsolute "0.001"^^xs:float.
 
 <TableHeight> a tp:Length;
    rdfs:label "Table height";
-   tp:MeasurementOf tp:Table;
+   tp:MeasurementOf <Table>;
    tp:MeasuredValue "0.750"^^xs:float;
    tp:UncertaintyAbsolute "0.001"^^xs:float;
    tp:ErrorAbsolute "0.0"^^xs:float.
 
 <TableMass> a tp:Mass;
    rdfs:label "Table mass";
-   tp:MeasurementOf tp:Table;
+   tp:MeasurementOf <Table>;
    tp:MeasuredValue "25.0"^^xs:float;
    tp:UncertaintyAbsolute "0.1"^^xs:float;
    tp:ErrorAbsolute "0.2"^^xs:float.
@@ -197,21 +202,35 @@ tp:MeasurementOf a owl:ObjectProperty,
 # Room measurements
 <RoomWidth> a tp:Length;
    rdfs:label "Room width";
-   tp:MeasurementOf tp:Room;
+   tp:MeasurementOf <Room>;
    tp:MeasuredValue "4.00"^^xs:float;
    tp:UncertaintyAbsolute "0.01"^^xs:float;
    tp:ErrorAbsolute "0.02"^^xs:float.
 
 <RoomDepth> a tp:Length;
    rdfs:label "Room depth";
-   tp:MeasurementOf tp:Room;
+   tp:MeasurementOf <Room>;
    tp:MeasuredValue "3.00"^^xs:float;
    tp:UncertaintyAbsolute "0.01"^^xs:float;
    tp:ErrorAbsolute "0.01"^^xs:float.
 
 <RoomTemperature> a tp:Temperature;
    rdfs:label "Room temperature";
-   tp:MeasurementOf tp:Room;
+   tp:MeasurementOf <Room>;
    tp:MeasuredValue "295.15"^^xs:float;
    tp:UncertaintyAbsolute "0.5"^^xs:float;
    tp:ErrorAbsolute "0.3"^^xs:float.
+
+<ChairHeight> a tp:Length;
+   rdfs:label "Chair Height";
+   tp:MeasurementOf <Chair>;
+   tp:MeasuredValue "1.00"^^xs:float;
+   tp:UncertaintyAbsolute "0.05"^^xs:float;
+   tp:ErrorAbsolute "0.01"^^xs:float.
+
+<ChairWidth> a tp:Length;
+   rdfs:label "Chair Width";
+   tp:MeasurementOf <Chair>;
+   tp:MeasuredValue "0.5"^^xs:float;
+   tp:UncertaintyAbsolute "0.05"^^xs:float;
+   tp:ErrorAbsolute "0.01"^^xs:float.

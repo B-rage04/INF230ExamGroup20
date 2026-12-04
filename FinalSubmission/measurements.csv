@@ -6,3 +6,5 @@ measurement_id,measurement_title,MeasuredValue,UncertaintyAbsolute,ErrorAbsolute
 5,'RoomWidth',4.0,0.01,0.02, true,true,false,false,false,false,false
 6,'RoomDepth',3.0,0.01,0.01, true,true,false,false,false,false,false
 7,'RoomTemperature',295.15,0.5, 0.3,true,false,false,false,false,true,false
+8,'ChairHeight'1.00,0.05,0.01,true,true,false,false,false,false,false
+9,'ChairWidth'0.5,0.05,0.01,true,true,false,false,false,false,false
