@@ -4,6 +4,9 @@ import csv
 from rdflib import Graph, Namespace, Literal
 from rdflib.namespace import RDF, RDFS, XSD
 
+
+
+
 def get_rows(filepath: str) -> list:
     
     with open(filepath, 'r') as file:
@@ -13,14 +16,13 @@ def get_rows(filepath: str) -> list:
         for row in reader:
             row_con = tuple(convert_value(item) for item in row)
             rows.append(row_con)
-                
     return rows
 
 def convert_value(value):
     if value == 'true':
-        return True
+        return 1
     elif value == 'false':
-        return False
+        return 0
     else:
         try:
             return(float(value))
@@ -52,9 +54,11 @@ print(cur.fetchone())
 
 
 
-measurements = get_rows('GruppeBrageGabriel/opgE/measurements.csv')
-hasMeasurement = get_rows('GruppeBrageGabriel/opgE/hasMeasurement.csv')
-PhysicalThing = get_rows('GruppeBrageGabriel/opgE/PhysicalThing.csv')
+measurements = get_rows('FinalSubmission/measurements.csv')
+hasMeasurement = get_rows('FinalSubmission/hasMeasurement.csv')
+PhysicalThing = get_rows('FinalSubmission/physicalThing.csv')
+
+
 
 ## Measurement ##
 query = f"insert into measurements values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
