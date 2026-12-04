@@ -41,7 +41,6 @@ tp:PhysicalThing a owl:Class;
 ### Measurement ###
 
 tp:Measurement a owl:Class;
-   skos:definition ""@en;
     rdfs:subClassOf [
       a owl:Restriction;
       owl:onProperty tp:MeasurementOf;
