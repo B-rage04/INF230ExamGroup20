@@ -1,32 +1,34 @@
 import mariadb
 import sys
+import csv
 from rdflib import Graph, Namespace, Literal
 from rdflib.namespace import RDF, RDFS, XSD
 
 def get_rows(filepath: str) -> list:
-    """
-    Processes a CSV file and returns a list of strings
-    where the strings are the rows of the CSV file
-    given in a SQL friendly syntax for\n
-    INSERT INTO *table* VALUES *row*
-
-    :param filepath: String of the relative path of the CSV file
-    """
-    rows = []  # List of SQL friendly value strings
+    
     with open(filepath, 'r') as file:
-        file.readline()  # Header
-        lines = file.readlines()
-        # Goes through each line in the CSV file
-        # Builds a string of each line in the format
-        # (val1, val2, val3, ..., valn)
-        for line in lines:
-            line = line.strip().split(',')
-            row = "("
-            for item in line[:-1]:
-                row += f'{item}, '
-            row += f'{line[-1]})'
-            rows.append(row)
+        rows = []
+        reader = csv.reader(file)
+        next(reader)
+        for row in reader:
+            row_con = tuple(convert_value(item) for item in row)
+            rows.append(row_con)
+                
     return rows
+
+def convert_value(value):
+    if value == 'true':
+        return True
+    elif value == 'false':
+        return False
+    else:
+        try:
+            return(float(value))
+        except ValueError:
+            pass
+        return value.strip("'")
+
+
 
 
 try:
@@ -49,25 +51,22 @@ cur.execute("SELECT VERSION()")
 print(cur.fetchone())
 
 
-print("------------------------------------------------ Getting rows ------------------------------------------------")
+
 measurements = get_rows('GruppeBrageGabriel/opgE/measurements.csv')
 hasMeasurement = get_rows('GruppeBrageGabriel/opgE/hasMeasurement.csv')
 PhysicalThing = get_rows('GruppeBrageGabriel/opgE/PhysicalThing.csv')
 
-print("--------------------------------------------- Measurements ---------------------------------------------")
-for row in measurements:
-    cur.execute(f"insert into measurements values {row};")
-    print(f"Inserted {row} into measurements")
+## Measurement ##
+query = f"insert into measurements values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+cur.executemany(query, measurements)
 
-print("--------------------------------------------- PhysicalThing ---------------------------------------------")
-for row in PhysicalThing:
-    cur.execute(f"insert into PhysicalThing values {row};")
-    print(f"Inserted {row} into PhysicalThing")
+## PhysicalThing ##
+query = f"insert into PhysicalThing values (?, ?)"
+cur.executemany(query, PhysicalThing)
 
-print("--------------------------------------------- hasMeasurement ---------------------------------------------")
-for row in hasMeasurement:
-    cur.execute(f"insert into hasMeasurement values {row};")
-    print(f"Inserted {row} into hasMeasurement")
+## HasMeasurement##
+query = f"insert into hasMeasurement values (?, ?)"
+cur.executemany(query, hasMeasurement)
 
 
 conn.commit()
